@@ -16,7 +16,7 @@ model:
     intensity(r["coeffs"], mu)                  # I(mu)/I(1), shape (..., len(mu))
     from_q(q), to_q(c)                          # unit hypercube <-> coefficients
 
-The weights are on the hybrid2 shapes Elómë and SquishierPlanet take:
+The weights are on the hybrid2 shapes Elómë takes:
 with Elómë, limb_dark="hybrid2" and u = r["w"] (flux_dev_hybrid takes
 batched (n, 2) weights); Elómë's hybrid2_from_q samples the same triangle.
 

@@ -16,8 +16,8 @@ model:
     intensity(r["coeffs"], mu)                  # I(mu)/I(1), shape (..., len(mu))
     from_q(q), to_q(c)                          # unit hypercube <-> coefficients
 
-The weights are on hybrid4's curvature basis, the basis Elómë and
-SquishierPlanet take: with Elómë, limb_dark="hybrid4" and u = r["w"]
+The weights are on hybrid4's curvature basis, the basis Elómë
+takes: with Elómë, limb_dark="hybrid4" and u = r["w"]
 (flux_dev_hybrid takes batched (n, 4) weights).
 
 Law (hybrid4, curvature-simplex basis):
@@ -30,8 +30,8 @@ with I(0) >= 0, dI/dx >= 0, d2I/dx2 <= 0, d3I/dx3 >= 0 on [0, 1]. Sampling
 coordinates (the analogue of Kipping 2013's q1, q2): s = sum(w) = 1 - I(0) =
 q1^(1/4), w1 = s(1 - q2^(1/3)), w2 = s q2^(1/3)(1 - q3^(1/2)),
 w3 = s q2^(1/3) q3^(1/2)(1 - q4), w4 = s q2^(1/3) q3^(1/2) q4; uniform q is a
-uniform prior over the region. Weights on SquishierPlanet's monomial-pole
-hybrid4 shapes: w @ BASIS.
+uniform prior over the region. Weights on the monomial-pole hybrid4 shapes
+(1 - mu^4, (1 - mu^2)^2, Pi_eps0, Pi_eps1): w @ BASIS.
 
 Coefficients: least squares uniform in projected radius (the transit-optimised
 fit), constrained to that region. Grid: 1682 models, Teff 2300-7400 K,

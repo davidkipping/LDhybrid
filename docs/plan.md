@@ -10,8 +10,7 @@ hosting of products (Zenodo), CDS submission, ExoTiC-LD contribution.
 Deferred from P3: Jacobians ∂w/∂(Teff, log g, [M/H]) (users can difference the
 tables) and PLATO/Ariel/Pandora passbands (curves not yet sourced). Goal: Claret-style theoretical tables of
 limb-darkening coefficients for the rational **hybrid2, hybrid4 and hybrid5**
-laws of SquishierPlanet (`../squishierplanet/docs/notes`,
-`squishierplanet/laws.py`), regressed against simulated specific-intensity
+laws (even powers of μ² plus double poles), regressed against simulated specific-intensity
 profiles, with the physical constraints imposed by construction.
 
 ## The laws (inherited, frozen at G2)
@@ -58,10 +57,8 @@ Proposed grid scope (confirm): Teff 2300–7500 K, log g 3.5–5.5,
 
 ### P0 — Set-up and data
 
-* Package skeleton `ldhybrid/` (pyproject, tests, `.venv`); depend on
-  `squishierplanet` (laws, oracle) and `elome` (formerly `metalplanet`; ≥ 0.10.7) (fast
-  circular-planet hybrid light curves) as editable installs. `data/` is
-  git-ignored.
+* Package skeleton `ldhybrid/` (pyproject, tests, `.venv`), self-contained
+  (the hybrid shapes in `ldhybrid/rational.py`). `data/` is git-ignored.
 * **Intensity grids** (download scripts, checksums, provenance log):
 
   | grid | role | source | approx. volume |
@@ -111,7 +108,7 @@ Proposed grid scope (confirm): Teff 2300–7500 K, log g 3.5–5.5,
   * transit light-curve error in ppm, max and rms over
     p ∈ {0.03, 0.1, 0.15} × b ∈ [0, 0.9], from the exact light curve of the
     tabulated profile (a 1D radial integral for a circular planet,
-    cross-checked against the squishierplanet oracle);
+    cross-checked against closed-form hybrid light curves);
   * which constraints bind.
 
 **Gate G1:**
@@ -232,7 +229,7 @@ changed afterwards); method frozen and written up as an internal note.
   * table interpolation;
   * coefficient-spectrum integration;
   * priors in q-space;
-  * hand-off to squishierplanet and Elómë (`elome`, formerly MetalPlanet).
+  * hand-off to transit codes such as Elómë (`elome`, formerly MetalPlanet).
 * **Upstream:** offer the hybrid laws to ExoTiC-LD.
 
 ## Risks
@@ -242,7 +239,7 @@ changed afterwards); method frozen and written up as an internal note.
 | hybrid5's inner pole sits at μ ≈ 0.02–0.04, where models disagree and grids are sparse | P2d measures it; custom transfer if needed; flag rather than drop |
 | A λ-dependent limb radius breaks linear passband integration | one r_c per model by default; quantify in P2d |
 | Weak constraint on some weights under r/area weighting (near-degenerate fits) | P2f Fisher analysis; convex constraints keep fits physical; flag rows |
-| PHOENIX grid holes (seen in squishierplanet) | log substitutions; interpolate only within a grid, never across grids |
+| PHOENIX grid holes | log substitutions; interpolate only within a grid, never across grids |
 | 3D grids are sparse in parameters and μ | used only as a smoothed correction layer, with stated assumptions |
 | 1D (and non-magnetic 3D) models over-predict limb darkening | P4 empirical offsets; magnetic layer |
 

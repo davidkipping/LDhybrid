@@ -56,7 +56,7 @@ unweighted LM) with their table, for 13 dwarfs × Kepler/TESS/CHEOPS.
   curves for p = 0.1).
 * **MPS-ATLAS band integration** vs Kostogryz's published CLVs from the same
   spectra: 1–7 × 10⁻⁴ (Kepler, TESS, CHEOPS) at solar-like metallicity.
-* **Light-curve metric** vs squishierplanet's exact hybrid5 solution:
+* **Light-curve metric** vs the closed-form hybrid5 light curve:
   ≤ 1 × 10⁻⁸ ppm.
 
 ## Issues found

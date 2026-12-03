@@ -3,9 +3,8 @@
 Each shape T_j equals 1 at the limb and 0 at the centre, so w_j is the share
 of the centre-to-limb drop its term carries and I(0)/I(1) = 1 − Σ w.
 
-* The hybrids take their shape functions from squishierplanet.laws, with the
-  pole positions frozen in ldhybrid.v1 (hybrid2: ε = 0.36, re-tuned in P2c;
-  squishierplanet still carries the J-band 0.208 until it is updated).
+* The hybrids are built from the rational shapes of ldhybrid.rational, with
+  the pole positions frozen in ldhybrid.v1 (hybrid2: ε = 0.36, re-tuned in P2c).
 * The control laws (linear, quadratic, Claret 4-term) are linear too and use
   the same engine. Power-2 is nonlinear and handled in fit.py.
 
@@ -20,16 +19,16 @@ from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
-from squishierplanet import laws as sl
 
+from . import rational as R
 from . import v1
 
 
-def _law_value(L: sl.Law, xi):
+def _law_value(L: R.Law, xi):
     return L.intensity(np.sqrt(np.clip(xi, 0.0, None)))
 
 
-def _law_dxi(L: sl.Law, xi):
+def _law_dxi(L: R.Law, xi):
     xi = np.asarray(xi, float)
     n = np.arange(1, L.c.size)
     out = (np.polynomial.polynomial.polyval(xi, n * L.c[1:]) if L.c.size > 1
@@ -46,7 +45,7 @@ class LinearLaw:
     variable: str                                  # "xi" (= μ²) or "mu"
     _T: Callable                                    # μ -> (..., m)
     _dT: Callable                                   # x -> (..., m), d/dx
-    shapes: tuple = ()                              # squishierplanet Laws (hybrids)
+    shapes: tuple = ()                              # rational Laws (hybrids)
 
     @property
     def m(self) -> int:
@@ -61,11 +60,12 @@ class LinearLaw:
     def intensity(self, w, mu) -> np.ndarray:
         return 1.0 - self.T(mu) @ np.asarray(w, float)
 
-    def to_law(self, w) -> sl.Law:
-        """squishierplanet Law (for exact light curves); hybrids only."""
+    def to_law(self, w) -> R.Law:
+        """The profile as a rational Law (c, d, ε: polynomial in μ² plus double
+        poles); hybrids only."""
         if not self.shapes:
             raise TypeError(f"{self.name} is not in the elementary class")
-        law = sl.Law([1.0])
+        law = R.Law([1.0])
         for wj, Tj in zip(np.asarray(w, float), self.shapes):
             law = law + (-wj) * Tj
         return law
@@ -83,11 +83,11 @@ def _from_shapes(name, labels, shapes):
 def hybrid2(eps: float = v1.HYBRID2_EPS) -> LinearLaw:
     return _from_shapes(f"hybrid2(eps={eps:g})" if eps != v1.HYBRID2_EPS else "hybrid2",
                         ("w1:1-mu2", f"w2:pole{eps:g}"),
-                        [sl.Law([1.0, -1.0]), sl.pole_shape(eps)])
+                        [R.Law([1.0, -1.0]), R.pole_shape(eps)])
 
 
 def _monomial_pole(eps):
-    return [sl.Law([1.0, 0.0, -1.0]), sl.Law([1.0, -2.0, 1.0])] + [sl.pole_shape(e) for e in eps]
+    return [R.Law([1.0, 0.0, -1.0]), R.Law([1.0, -2.0, 1.0])] + [R.pole_shape(e) for e in eps]
 
 
 def hybrid(name: str) -> LinearLaw:
@@ -98,7 +98,7 @@ def hybrid(name: str) -> LinearLaw:
         T = _monomial_pole(v1.HYBRID4_EPS)
         shapes = []
         for row in v1.HYBRID4_BASIS:
-            S = sl.Law([0.0])
+            S = R.Law([0.0])
             for b, Tj in zip(row, T):
                 if b != 0.0:
                     S = S + float(b) * Tj
@@ -111,8 +111,8 @@ def hybrid(name: str) -> LinearLaw:
 
 
 def hybrid4_monomial_law() -> LinearLaw:
-    """hybrid4 on the monomial-pole shapes (SquishierPlanet's basis; the LDhybrid
-    basis before 2026-10-14), for studies and conversions."""
+    """hybrid4 on the monomial-pole shapes (the LDhybrid basis before
+    2026-10-14), for studies and conversions."""
     eps = v1.HYBRID4_EPS
     return _from_shapes("hybrid4_monomial",
                         ["w1:1-mu4", "w2:(1-mu2)^2"] + [f"w{3 + k}:pole{e:.4g}" for k, e in enumerate(eps)],
@@ -120,8 +120,8 @@ def hybrid4_monomial_law() -> LinearLaw:
 
 
 def hybrid4_monomial(w):
-    """hybrid4 weights on SquishierPlanet's monomial-pole shapes
-    (1 − μ⁴, (1 − μ²)², Π_ε0, Π_ε1), from weights on the curvature-simplex basis."""
+    """hybrid4 weights on the monomial-pole shapes (1 − μ⁴, (1 − μ²)², Π_ε0,
+    Π_ε1), from weights on the curvature-simplex basis."""
     return np.asarray(w, float) @ v1.HYBRID4_BASIS
 
 

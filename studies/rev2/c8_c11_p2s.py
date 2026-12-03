@@ -7,7 +7,7 @@ r-weighted fits of every linear law. Method study (P2S), production metric.
 import json
 
 import numpy as np
-from squishierplanet import laws as sl
+from ldhybrid import rational as sl
 
 import rc
 from ldhybrid import fit, laws, v1

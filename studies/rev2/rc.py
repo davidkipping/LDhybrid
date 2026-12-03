@@ -56,7 +56,7 @@ def profile(spec, band, limb=v1.LIMB):
 
 def poly_law(n):
     """Even polynomial in μ² without poles: T_k = 1 − μ^{2k}, k = 1..n."""
-    from squishierplanet import laws as sl
+    from ldhybrid import rational as sl
     shapes = [sl.Law([1.0] + [0.0] * (k - 1) + [-1.0]) for k in range(1, n + 1)]
     return laws._from_shapes(f"poly{n}", [f"w{k}:1-mu{2 * k}" for k in range(1, n + 1)], shapes)
 

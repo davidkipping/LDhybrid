@@ -7,7 +7,7 @@ import numpy as np
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "rev2"))
 import rc  # noqa: E402
-from squishierplanet import laws as sl  # noqa: E402
+from ldhybrid import rational as sl  # noqa: E402
 
 from ldhybrid import fit, laws, v1  # noqa: E402
 

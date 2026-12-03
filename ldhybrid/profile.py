@@ -12,7 +12,7 @@ Claret & Southworth 2023's M1/M2) and rescales r' = r/r_c,
   * "M1"   r_c at the node of max |dI/dr|            (Claret & Southworth M1)
   * "M2"   r_c midway to the next node inward        (Claret & Southworth M2;
            their tabulated μ_cri(M2) > μ_cri(M1), i.e. the cut moves inward)
-  * "peak" r_c at the parabolic refinement of the max (squishierplanet)
+  * "peak" r_c at the parabolic refinement of the max
 
 The cut is evaluated on the continuous (PCHIP-in-r) profile, so the rescaled
 profile always reaches μ' = 0, with I(r_c) interpolated.

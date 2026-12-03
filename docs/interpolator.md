@@ -57,11 +57,10 @@ prior centred on the tables is the better default. The tables give q
 next to w; `from_q` and `to_q` in `ldhybrid/interpolate.py` (and in the
 standalone files) convert.
 
-**Using the coefficients with other codes.** The current SquishierPlanet and
-Elómë take hybrid4 weights on this curvature basis, so the weights pass to them
-as they are (Elómë: `limb_dark="hybrid4"`, `u = w`). A code that takes weights
+**Using the coefficients with other codes.** The current Elómë takes hybrid4
+weights on this curvature basis, so the weights pass to it as they are (Elómë: `limb_dark="hybrid4"`, `u = w`). A code that takes weights
 on the monomial-pole shapes (1 − μ⁴, (1 − μ²)², Π(0.028601), Π(0.38582)), as
-earlier versions of both did, needs `w @ H4_BASIS` (or the expanded-form
+earlier versions of Elómë did, needs `w @ H4_BASIS` (or the expanded-form
 columns c0, c2, c4, d1, d2 of the tables, which are basis-free). hybrid4 uses
 the pole ladder with γ = 25/16 (since 2026-10-11): do not combine its
 coefficients with code that still uses the α = 1 poles (0.01176, 0.3041).
@@ -331,8 +330,7 @@ F = light_curve("hybrid4", r["coeffs"], z, p=0.1)    # z: sky separations in ste
 
 This is the numerical quadrature used for the paper's reference light curves
 (circular planet; agrees with the closed-form hybrid light curves to 1e-8 ppm).
-For fitting, use a dedicated transit code with the same law: SquishierPlanet
-(circular or elliptical planets) or Elómë.
+For fitting, use a dedicated transit code with the same law, such as Elómë.
 
 ## 3. The full package (`ldhybrid.api`)
 
@@ -348,7 +346,7 @@ r["w"], r["q"], r["physical"]
 r = ld.coefficients_custom("hybrid4", 4500, 4.6, 0.0, lam_angstrom, throughput)                 # PHOENIX
 r = ld.coefficients_custom("hybrid4", 5600, 4.4, 0.0, lam_angstrom, throughput, grid="mps2")    # MPS-ATLAS
 
-law = ld.to_law("hybrid5", r["w"])     # squishierplanet.Law, for closed-form light curves
+law = ld.to_law("hybrid5", r["w"])     # rational form: law.c, law.d, law.eps (I(mu) = sum c_n mu^2n + sum d_k (mu^2+eps_k)^-2)
 ```
 
 - `coefficients_custom` with PHOENIX sums the R = 3000 coefficient spectra.

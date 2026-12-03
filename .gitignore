@@ -15,3 +15,8 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/figures/*.png
 studies/rev/d2_d6_full.jsonl
+# kept locally, not in the repository: notes for other projects' maintainers,
+# the internal mock-referee review, and a check that needs an external package
+docs/upstream/
+studies/review/
+studies/rev2/closed_form_check.py

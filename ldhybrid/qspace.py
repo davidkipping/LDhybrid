@@ -2,7 +2,7 @@
 a uniform prior over the law's region.
 
 * hybrid2: w = √q1 [(1 − q2) V_c + q2 V_ℓ] on the exact triangle O–V_c–V_ℓ
-  (inverse of squishierplanet.laws.hybrid2_from_q).
+  (hybrid2_from_q, hybrid2_to_q).
 * hybrid4 (curvature-simplex basis, ldhybrid.v1.HYBRID4_BASIS): the analogue
   of Kipping's (2013) q1, q2. The depth s = Σw = 1 − I(0) = q1^{1/4}, and
   the direction on the face Σw = s by stick-breaking of a flat Dirichlet:
@@ -12,7 +12,7 @@ a uniform prior over the law's region.
   concave in μ² and of convex slope in μ², and every such profile has a q.
 * hybrid5: stick-breaking of a flat Dirichlet on the w-simplex,
   w_j = (1 − q_j^{1/(n+1−j)}) Π_{i<j} q_i^{1/(n+1−i)}
-  (inverse of squishierplanet.laws.simplex_from_q).
+  (simplex_from_q, simplex_to_q).
 
 Points outside the region return q outside [0, 1] (no clipping), so a table
 user can see it.
@@ -21,9 +21,17 @@ user can see it.
 from __future__ import annotations
 
 import numpy as np
-from squishierplanet.laws import hybrid2_vertices
 
 from . import v1
+from .rational import hybrid2_vertices
+
+
+def hybrid2_from_q(q1, q2, eps: float = v1.HYBRID2_EPS):
+    """Uniform point of hybrid2's exact triangle from q1, q2 ~ U(0, 1);
+    vectorised."""
+    Vc, Vl = hybrid2_vertices(eps)
+    q1, q2 = np.asarray(q1, float), np.asarray(q2, float)
+    return np.sqrt(q1)[..., None] * ((1.0 - q2)[..., None] * Vc + q2[..., None] * Vl)
 
 
 def hybrid2_to_q(w, eps: float = v1.HYBRID2_EPS):
@@ -42,6 +50,20 @@ def _tidy(q, tol=1e-9):
     q = np.asarray(q, float)
     q = np.where((q < 0) & (q > -tol), 0.0, q)
     return np.where((q > 1) & (q < 1 + tol), 1.0, q)
+
+
+def simplex_from_q(q):
+    """Uniform point of {w_j ≥ 0, Σ w_j ≤ 1} from q (..., n) ~ U(0, 1):
+    stick-breaking of a flat Dirichlet with n + 1 components."""
+    q = np.asarray(q, float)
+    n = q.shape[-1]
+    w = np.empty_like(q)
+    stick = np.ones(q.shape[:-1])
+    for j in range(n):
+        f = q[..., j] ** (1.0 / (n - j))
+        w[..., j] = (1.0 - f) * stick
+        stick = stick * f
+    return w
 
 
 def simplex_to_q(w):

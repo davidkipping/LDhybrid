@@ -49,7 +49,7 @@ and MPS-ATLAS separately, and r and area weighting agree. At 0.36 hybrid2
 beats quadratic at every percentile and in 73% of model-bands; it remains
 well behind power-2 (which is not elementary for an ellipse). Above ε ≈ 0.45
 its advantage collapses (41% at 0.46). **Recommend ε = 0.36.** Note: this
-changes a constant shared with squishierplanet (`HYBRID2_EPS = 0.208`) and
+changes a constant shared with the closed-form light-curve code (`HYBRID2_EPS = 0.208`) and
 MetalPlanet v0.10.x (since v0.14.0 named Elómë, package `elome`).
 
 hybrid4/5's analytic ladder (α_eff = 1) needs no change: hybrid5 matches or
@@ -109,8 +109,8 @@ combinations, which argues for publishing the systematic spread σ_w (P3).
 ## G2 freeze (v1.0) — adopted 2026-10-10
 
 Adopted as recommended below, except item 4: MIRI M dwarfs are dropped from
-v1.0 (MIRI for FGK via Kurucz only). Frozen in `ldhybrid/v1.py`; upstream
-note for squishierplanet/Elómë (`elome`, formerly MetalPlanet) in `docs/upstream/hybrid2_pole_036.md`.
+v1.0 (MIRI for FGK via Kurucz only). Frozen in `ldhybrid/v1.py`; the change
+was passed on to Elómë (`elome`, formerly MetalPlanet).
 
 ### Recommendations
 

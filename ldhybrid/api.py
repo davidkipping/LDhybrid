@@ -10,7 +10,7 @@
     # MPS-ATLAS archive, ~9.5 GB per set, in data/raw/mpsatlas)
     r = ld.coefficients_custom("hybrid4", 4500, 4.6, 0.0, lam_angstrom, throughput)
     r = ld.coefficients_custom("claret4", 5600, 4.4, 0.1, lam_angstrom, throughput, grid="mps2")
-    law = ld.to_law("hybrid5", r["w"])      # squishierplanet.Law, for exact light curves
+    law = ld.to_law("hybrid5", r["w"])      # rational form: law.c, law.d, law.eps
     F = ld.light_curve("hybrid5", r["w"], z, p=0.1)   # numerical, any law
     # interpolate the band profiles and refit, instead of interpolating coefficients
     r = ld.coefficients("hybrid5", 5600, 4.4, 0.1, "TESS", refit=True)
@@ -253,5 +253,6 @@ def _custom_mps(law, teff, logg, mh, lam, S, grid):
 
 
 def to_law(law: str, w):
-    """squishierplanet.Law for closed-form light curves (hybrid laws)."""
+    """The profile as a rational Law (hybrid laws): I(μ) = Σ c_n μ^{2n} +
+    Σ d_k (μ² + ε_k)^-2, for codes that take that form."""
     return laws.get(law).to_law(np.asarray(w, float))

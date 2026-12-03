@@ -15,7 +15,7 @@ import json
 
 import numpy as np
 from scipy.optimize import least_squares
-from squishierplanet import laws as sl
+from ldhybrid import qspace as sl
 
 import rc
 from ldhybrid import laws, qspace

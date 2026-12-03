@@ -20,7 +20,7 @@ from ldhybrid import laws, qspace, v1
 from ldhybrid.fit import snap_simplex
 from ldhybrid.paths import DATA
 from ldhybrid.products import LAWS, METHODS
-from squishierplanet.laws import hybrid2_vertices
+from ldhybrid.rational import hybrid2_vertices
 
 SRC = DATA / "products"
 OUT = DATA / "release" / "cds"
@@ -531,7 +531,7 @@ def readme(entries, aux_entries):
     a("    a convex slope); I = 1 and I = 1 - S_k are its vertices. S3 has")
     a("    I(0) = 0 and dI/dx = d2I/dx2 = d3I/dx3 = 0 at x = 1; S4 has I(0) = 0,")
     a("    dI/dx = d2I/dx2 = 0 at x = 1 and d3I/dx3 = 0 at x = 0. Weights on T")
-    a("    (SquishierPlanet's hybrid4 basis) are w B. Poles: the ladder")
+    a("    (the monomial-pole basis) are w B. Poles: the ladder")
     a("    e_k = exp[(2 pi/sqrt(gamma))(sqrt(k+1/2) - sqrt(K))] with K = 2 and")
     a("    gamma = 25/16. Earlier hybrid4 versions (gamma = 1 poles, or weights on")
     a("    T) give a different profile for the same numbers; q from any earlier")

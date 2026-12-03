@@ -1,7 +1,8 @@
 # LDhybrid
 
 Theoretical limb-darkening coefficients for the rational **hybrid2, hybrid4 and
-hybrid5** laws of SquishierPlanet, whose transit light curves are elementary.
+hybrid5** laws (even powers of μ² plus double poles), whose transit light curves
+are elementary.
 The quadratic, power-2 and four-term laws are fitted the same way only as a
 baseline for comparison; for those laws the published tables remain the usual
 source. The coefficients are least-squares fits, uniform in projected radius, to the
@@ -10,8 +11,9 @@ and MPS-ATLAS Sets 1 and 2 (plane-parallel, 3500–7500 K, 41 passbands) for
 dwarfs and subgiants, in the photometric, HST and JWST passbands used for
 transits. Every row carries its light-curve error, and the hybrid fits are
 physical by construction. This repository holds the tables' code, the
-interpolators and the paper (`paper/ldhybrid.tex`). Sibling projects:
-SquishierPlanet (closed-form light curves) and Elómë.
+interpolators and the paper (`paper/ldhybrid.tex`). Everything here is
+self-contained: the package needs only the dependencies in `pyproject.toml`, and
+the standalone files only numpy (or mlx).
 
 **Full user guide: [`docs/interpolator.md`](docs/interpolator.md).**
 
@@ -108,7 +110,7 @@ built or downloaded (band tables, coefficient spectra):
 import ldhybrid as ld
 r = ld.coefficients("hybrid5", 5600, 4.4, 0.1, "TESS", grid="mps2", correction="B100G")
 r = ld.coefficients_custom("hybrid4", 4500, 4.6, 0.0, lam_angstrom, throughput)  # any passband
-law = ld.to_law("hybrid5", r["w"])     # squishierplanet.Law (needs SquishierPlanet)
+law = ld.to_law("hybrid5", r["w"])     # rational form: law.c, law.d, law.eps
 ```
 
 ### hybrid4's basis
@@ -117,19 +119,19 @@ hybrid4 (poles ε = 0.028601, 0.38582, from the γ = 25/16 ladder) is tabulated
 on its **curvature-simplex basis**: w ≥ 0, Σw ≤ 1 is exactly the set of hybrid4
 profiles that are positive, monotonic, concave in μ² and of convex slope in μ²,
 and q1–q4 ∈ [0, 1] (q1 = (1 − I(0))⁴) map onto it uniformly. Codes that take
-weights on this basis, as the current SquishierPlanet and Elómë do, use the
+weights on this basis, as the current Elómë does, use the
 weights as they are; codes that take weights on the monomial-pole shapes
 (1 − μ⁴, (1 − μ²)², Π_ε0, Π_ε1) need `w @ H4_BASIS` (`BASIS` in the standalone
 files), and the expanded-form columns of the tables are basis-free. Weights or q
 from earlier hybrid4 versions (α = 1 poles, or the monomial-pole basis) are not
 interchangeable: recompute q from w. Details:
-[`docs/upstream/hybrid4_curvature_simplex.md`](docs/upstream/hybrid4_curvature_simplex.md).
+[`docs/interpolator.md`](docs/interpolator.md).
 
 ## For developers
 
 **Status.** P0–P5 complete: v1.0 CDS tables, interpolators, coefficient spectra
 and band profiles released (GitHub draft release and Zenodo draft); the paper
-is under internal (mock) referee review (`studies/review/`). v1.0 law and
+is under internal (mock) referee review. v1.0 law and
 method definitions are frozen in `ldhybrid/v1.py` (hybrid2 ε = 0.36; hybrid4
 curvature basis with γ = 25/16 poles; r-weighted fits; M1 limb). Validation:
 `studies/p4/results.md`, `studies/rev*/`. Plan of work: [`docs/plan.md`](docs/plan.md).

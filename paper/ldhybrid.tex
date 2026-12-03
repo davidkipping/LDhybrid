@@ -1,5 +1,5 @@
 % LDhybrid v1.0 -- A&A manuscript (A&A LaTeX macro package; see AA_CLASS.md).
-% Revised after the mock referee round (studies/review/). Numbers come from
+% Revised after the internal mock referee round. Numbers come from
 % studies/*/results.md and studies/rev/. \tbd{} marks numbers still to fill.
 % Compile: tectonic ldhybrid.tex
 \documentclass{aa}
@@ -107,16 +107,15 @@ hypergeometric functions \citep{chishtie2025}. We call a light curve
 trigonometric functions. Laws whose intensity is an even polynomial in $\mu$
 plus double poles in $\mu^2$ placed outside the stellar disc,
 $(\mu^2+\varepsilon)^{-2}$ with $\varepsilon>0$, have elementary light curves.
-A companion paper (SquishierPlanet, submitted jointly with this one;
-\citealt{squishier}) shows that this remains true for a planet of elliptical
-outline. That is the projected shape of an oblate, rotating, or tidally
+A companion paper \citep{kipping2026} shows that this remains true for a planet
+of elliptical outline. That is the projected shape of an oblate, rotating, or tidally
 deformed planet \citep{seagerhui2002,barnesfortney2003,carterwinn2010,zhu2014,akinsanmi2020},
 for which current tools integrate numerically
 \citep{cassese2024,liu2025}. Rotational oblateness has so far given only upper
 limits \citep{zhu2014,liu2025}, and tidal deformation has been measured at
 about $3\sigma$ for two ultra-hot Jupiters
 \citep{barros2022,akinsanmi2024}. The double poles restore the steep limb that an
-even polynomial alone cannot follow \citep{squishier}.
+even polynomial alone cannot follow \citep{kipping2026}.
 
 We have divided the problem into two papers. The companion paper derives the
 light-curve algorithm for circular and elliptical outlines and the placement
@@ -179,7 +178,7 @@ mean different things; the tables also give a basis-free form
 (Sect.~\ref{sec:tables}). The poles of hybrid4 and hybrid5 lie on the ladder
 $\varepsilon_k=\exp[(2\pi/\sqrt\gamma)(\sqrt{k+1/2}-\sqrt K)]$, $k=0,\dots,K-1$,
 which follows from discretising an exact representation of $\mu^{2\gamma}$ as a
-superposition of double poles in $\mu^2$ \citep{squishier}. Its poles cluster
+superposition of double poles in $\mu^2$ \citep{kipping2026}. Its poles cluster
 exponentially towards the limb with the tapered spacing of the ``lightning''
 rational approximations of \citet{gopal2019} and \citet{herremans2023}, which
 likewise combine clustered poles with a low-degree polynomial; $K$ is the
@@ -199,7 +198,7 @@ $\sim1\ppm$, the level of the ambiguity in the model profile itself
 of the weights (Sect.~\ref{sec:budget}). The single pole of hybrid2 has no
 analytic placement. We tuned it on 7524 model--passband combinations (198
 PHOENIX and MPS-ATLAS models in 38 passbands), which moved it from the value
-0.208, tuned on J-band PHOENIX profiles by \citet{squishier}, to
+0.208, tuned on J-band PHOENIX profiles by \citet{kipping2026}, to
 $\varepsilon=0.36$ (Appendix~\ref{app:laws} tests this out of sample). All
 pole positions are fixed constants, so the laws are linear in their weights.
 
@@ -228,7 +227,7 @@ boundary arc has a rational parametrisation in which $r^2$ and ${\rm
 d}\theta$ are rational, so the integrand is rational and the integral
 elementary. An odd power of $\mu$ puts $(1-r^2)^{3/2}$ into $G$, and a simple
 pole a logarithm; along the arc these lead to elliptic integrals and
-non-elementary functions. The companion paper \citep{squishier} carries this
+non-elementary functions. The companion paper \citep{kipping2026} carries this
 through for elliptical outlines.
 
 Linearity, which the hybrid laws share with the quadratic and four-term
@@ -552,7 +551,7 @@ and the median hybrid5 error by at most 0.2\ppm. An interpolant linear in
 $\mu$ changes them by a median of 2.5\ppm. Sub-ppm differences between laws on
 MPS-ATLAS are therefore below this ambiguity. The light curves are computed by
 Gauss--Legendre quadrature with endpoint substitutions. This quadrature agrees
-with the closed-form hybrid light curves of \citet{squishier} to $2\times10^{-8}\ppm$
+with the closed-form hybrid light curves of \citet{kipping2026} to $2\times10^{-8}\ppm$
 (Appendix~\ref{app:validation}), and the model light curves use the same
 quadrature. Doubling its nodes changes the model light curves by at most
 0.012\ppm, and sampling the chord four times more finely changes the
@@ -1104,7 +1103,7 @@ $\gamma=1$ poles, or the same poles on the monomial-pole shapes $T$ of
 Appendix~\ref{app:laws}; weights from one definition give a wrong profile in a
 code that expects another. Weights on $T$ are $wB$, and $q$ values from any
 earlier basis must be recomputed from $w$. The hybrid4 $\Delta w$ corrections
-and weight spreads also refer to the curvature basis. The companion paper \citep{squishier} uses the same poles
+and weight spreads also refer to the curvature basis. The companion paper \citep{kipping2026} uses the same poles
 and basis \tbd{confirm}.
 
 \begin{table*}
@@ -1216,7 +1215,7 @@ the grid and need only numpy; their MLX versions are differentiable in the
 stellar parameters, for gradient-based samplers. The code is
 archived at \tbd{Zenodo DOI} under \tbd{licence}. The elementary
 light-curve code for the hybrid laws, for circular and elliptical planets, is
-that of the companion paper \citep{squishier} (\tbd{language, gradients,
+that of the companion paper \citep{kipping2026} (\tbd{language, gradients,
 archive}); until it is available, any transit code that accepts a numerical
 radial profile can use the expanded form.
 
@@ -1305,6 +1304,7 @@ data bundle.
 \bibitem[{IRAC Instrument Team}(2021)]{irachandbook} IRAC Instrument and Instrument Support Teams 2021, IRAC Instrument Handbook, v4.0 (Pasadena: IPAC)
 \bibitem[{Kipping}(2010)]{kipping2010} Kipping, D. M. 2010, MNRAS, 408, 1758
 \bibitem[{Kipping}(2013)]{kipping2013} Kipping, D. M. 2013, MNRAS, 435, 2152
+\bibitem[{Kipping}(2026)]{kipping2026} Kipping, D. M. 2026, submitted to AAS Journals (arXiv:2612.00155)
 \bibitem[{Kostogryz} et~al.(2022)]{kostogryz2022} Kostogryz, N. M., Witzke, V., Shapiro, A. I., et~al. 2022, A\&A, 666, A60
 \bibitem[{Kostogryz} et~al.(2024)]{kostogryz2024} Kostogryz, N. M., Shapiro, A. I., Witzke, V., et~al. 2024, Nature Astronomy, 8, 929
 \bibitem[{Kostogryz} et~al.(2026)]{kostogryz2026} Kostogryz, N., Shapiro, A. I., Witzke, V., et~al. 2026, A\&A, accepted (arXiv:2606.21912)
@@ -1321,7 +1321,6 @@ data bundle.
 \bibitem[{Patel} \& {Espinoza}(2022)]{patel2022} Patel, J. A., \& Espinoza, N. 2022, AJ, 163, 228
 \bibitem[{Seager} \& {Hui}(2002)]{seagerhui2002} Seager, S., \& Hui, L. 2002, ApJ, 574, 1004
 \bibitem[{Sing} et~al.(2026)]{sing2026} Sing, D. K., Lothringer, J. D., Valenti, J. A., et~al. 2026, AJ, accepted (arXiv:2609.00263)
-\bibitem[{SquishierPlanet}(2026)]{squishier} $\langle$Authors$\rangle$ 2026, submitted (companion paper; arXiv:$\langle$id$\rangle$)
 \bibitem[{V{\"o}gler} et~al.(2005)]{voegler2005} V{\"o}gler, A., Shelyag, S., Sch{\"u}ssler, M., et~al. 2005, A\&A, 429, 335
 \bibitem[{Vanderspek} et~al.(2018)]{vanderspek2018} Vanderspek, R., et~al. 2018, TESS Instrument Handbook (Cambridge, MA: MIT Kavli Institute)
 \bibitem[{Viani} et~al.(2018)]{viani2018} Viani, L. S., Basu, S., Ong J., M. J., Bonaca, A., \& Chaplin, W. J. 2018, ApJ, 858, 28
@@ -1353,7 +1352,7 @@ not converged on high-resolution spectra: 500 and 20\,000 nodes differ by up
 to $1.7\times10^{-3}$ (Stagger, STIS G430L). Our exact bin integrals agree
 with the exact integral of the linear interpolants to $4\times10^{-6}$. Our
 light-curve quadrature agrees with the closed-form light curves of
-\citet{squishier} to $2\times10^{-8}\ppm$, for the tabulated hybrid2, hybrid4,
+\citet{kipping2026} to $2\times10^{-8}\ppm$, for the tabulated hybrid2, hybrid4,
 and hybrid5 coefficients of the 15 cases of Table~\ref{tab:lc}, with
 $p=0.03$--0.2 and $b=0$--1 (81\,000 points).
 

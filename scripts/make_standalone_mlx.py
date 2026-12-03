@@ -385,13 +385,13 @@ CORR_APPLY = '''        if correction is not None:
 '''
 
 ELOME_NOTE = {
-    "hybrid2": ('The weights are on the hybrid2 shapes Elómë and SquishierPlanet take:\n'
+    "hybrid2": ('The weights are on the hybrid2 shapes Elómë takes:\n'
                 'with Elómë, limb_dark="hybrid2" and u = r["w"] (flux_dev_hybrid takes\n'
                 'batched (n, 2) weights); Elómë\'s hybrid2_from_q samples the same triangle.'),
-    "hybrid4": ('The weights are on hybrid4\'s curvature basis, the basis Elómë and\n'
-                'SquishierPlanet take: with Elómë, limb_dark="hybrid4" and u = r["w"]\n'
+    "hybrid4": ('The weights are on hybrid4\'s curvature basis, the basis Elómë\n'
+                'takes: with Elómë, limb_dark="hybrid4" and u = r["w"]\n'
                 '(flux_dev_hybrid takes batched (n, 4) weights).'),
-    "hybrid5": ('The weights are on the hybrid5 shapes Elómë and SquishierPlanet take:\n'
+    "hybrid5": ('The weights are on the hybrid5 shapes Elómë takes:\n'
                 'with Elómë, limb_dark="hybrid5" and u = r["w"] (flux_dev_hybrid takes\n'
                 'batched (n, 5) weights).'),
     "quadratic": ('With Elómë: flux_dev(z, r, u1, u2) with u1, u2 = r["coeffs"][..., 0],\n'

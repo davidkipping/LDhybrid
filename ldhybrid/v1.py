@@ -5,7 +5,8 @@ Evidence: studies/p2/results.md.
 """
 
 import numpy as np
-from squishierplanet.laws import ladder
+
+from .rational import ladder
 
 # --- laws -----------------------------------------------------------------
 #: hybrid2's pole, re-tuned over 7,524 model-bands (P2c; was 0.208, J band)
@@ -45,7 +46,7 @@ def _hybrid4_vertices(eps=HYBRID4_EPS):
 #: hybrid4 shapes S_k = Σ_j HYBRID4_BASIS[k, j] T_j (adopted 2026-10-14): w ≥ 0,
 #: Σw ≤ 1 is then exactly the set of hybrid4 profiles that are positive,
 #: monotonic, concave in μ² and of convex slope in μ². Monomial-pole weights
-#: (SquishierPlanet's hybrid4 basis) are w @ HYBRID4_BASIS.
+#: are w @ HYBRID4_BASIS.
 HYBRID4_BASIS = _hybrid4_vertices()
 
 # --- headline fitting method (P2a, P2b) -------------------------------------
@@ -71,7 +72,7 @@ LIMB_SPECTRA = "per model"        # one r_c per model (photon-bolometric profile
 #: MIRI LRS: FGK only (Kurucz 3500–6500 K); no M dwarfs in v1.0
 MIRI_TEFF_MIN = 3500
 
-# guard against any change to squishierplanet's ladder
+# guard against any change to the ladder
 assert np.allclose(HYBRID4_EPS, (0.02860121, 0.38582418), rtol=1e-6)
 assert np.allclose(HYBRID5_EPS, (0.00159655, 0.04127504, 0.38743472), rtol=1e-6)
 assert np.allclose(HYBRID4_BASIS[2:], [[0.00063, 0.00140, 1.02096, -0.02299],

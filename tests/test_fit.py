@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-import squishierplanet as sp
 
 from ldhybrid import fit, laws
 from ldhybrid import lightcurve as lc
@@ -80,14 +79,26 @@ def test_limb_cut_recovers_embedded_photosphere():
     assert np.max(np.abs(pr.y[m] - L.intensity(w, pr.mu[m]) / L.intensity(w, 1.0))) < 5e-3
 
 
-def test_light_curve_matches_squishierplanet_exact():
+def test_light_curve_matches_adaptive_quadrature():
+    from scipy.integrate import quad
     L = laws.get("hybrid5")
     law = L.to_law(W5)
+    Fs = law.star_flux()                                   # closed form
+    assert Fs == pytest.approx(lc.star_flux(lambda m: L.intensity(W5, m)), rel=1e-12)
+    I_r = lambda r: law.intensity(np.sqrt(max(1.0 - r * r, 0.0)))
     for p, b in ((0.03, 0.2), (0.1, 0.6), (0.15, 0.9)):
         z = lc.chord_z(p, b, 40)
         F = lc.light_curve(lambda m: L.intensity(W5, m), z, p)
-        Fex = np.array([sp.flux(law, X=zz, Y=0.0, a=p, b=p, psi=0.0) for zz in z])
-        assert np.max(np.abs(F - Fex)) < 1e-12
+        for zz, f in zip(z, F):
+            lo, hi = max(0.0, zz - p), min(1.0, zz + p)
+            if hi <= lo:
+                assert f == 1.0
+                continue
+            kap = lambda r: np.pi if zz == 0 else np.arccos(np.clip((r * r + zz * zz - p * p) / (2 * r * zz), -1, 1))
+            pts = [x for x in (abs(zz - p),) if lo < x < hi]
+            dF = quad(lambda r: I_r(r) * 2 * r * kap(r), lo, hi, points=pts or None,
+                      epsabs=1e-15, epsrel=1e-13, limit=200)[0]
+            assert abs(f - (1.0 - dF / Fs)) < 1e-12
 
 
 def test_lc_errors_zero_for_identical_profiles():

@@ -15,9 +15,9 @@ def test_frozen_poles():
 
 
 def test_hybrid2_triangle_vertices_are_the_physical_boundary():
-    import squishierplanet.laws as sl
+    from ldhybrid.rational import hybrid2_vertices
     L = laws.get("hybrid2")
-    Vc, Vl = sl.hybrid2_vertices(v1.HYBRID2_EPS)
+    Vc, Vl = hybrid2_vertices(v1.HYBRID2_EPS)
     mu = np.linspace(0, 1, 2001)
     for V in (Vc, Vl):
         y = L.intensity(V, mu)

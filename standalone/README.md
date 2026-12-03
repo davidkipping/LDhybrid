@@ -86,7 +86,7 @@ mx.grad(lambda t: coefficients(t, 4.4, 0.1)["w"].sum())(mx.array([5600.0]))   # 
   μ² and of convex slope.
   - `from_q`/`to_q` convert to the sampling coordinates q1–q4 (q1 =
     (1 − I(0))⁴, the analogue of Kipping's q1).
-  - The current Elómë and SquishierPlanet take these weights as they are.
+  - The current Elómë takes these weights as they are.
   - A code that takes weights on the monomial-pole shapes needs `w @ BASIS`.
   - hybrid4 here uses the γ = 25/16 poles (0.02860121, 0.38582418). Do not
     use these weights with hybrid4 implementations that use the old α = 1

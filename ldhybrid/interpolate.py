@@ -51,8 +51,8 @@ hybrid4 is tabulated on its curvature-simplex basis (H4_BASIS): w ≥ 0,
 concave in μ² and of convex slope in μ². from_q()/to_q() map the hybrid
 weights to and from sampling coordinates q in the unit hypercube (for
 hybrid4, q1 = (1 − I(0))⁴, the analogue of Kipping 2013's q1); a uniform q
-is a uniform prior over the region. Weights on SquishierPlanet's monomial-pole
-hybrid4 shapes are w @ H4_BASIS.
+is a uniform prior over the region. Weights on the monomial-pole hybrid4
+shapes (1 − μ⁴, (1 − μ²)², Π_ε0, Π_ε1) are w @ H4_BASIS.
 """
 
 from __future__ import annotations
@@ -125,7 +125,7 @@ def _hybrid4_basis(eps):
 #: hybrid4 basis (since 2026-10-14): S_k = Σ_j H4_BASIS[k, j] T_j. w ≥ 0, Σw ≤ 1 is
 #: then exactly the set of hybrid4 profiles that are positive, monotonic, concave
 #: in μ² and of convex slope in μ². Weights on the monomial-pole shapes
-#: (SquishierPlanet's hybrid4) are w @ H4_BASIS.
+#: are w @ H4_BASIS.
 H4_BASIS = _hybrid4_basis(POLES["hybrid4"])
 #: hybrid2's triangle vertices (exact physical region; O is the third)
 H2_VERTICES = ((-0.124615, 1.124615), (1.201039, -0.201039))

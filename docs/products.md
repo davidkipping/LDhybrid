@@ -15,8 +15,8 @@ control laws computed identically. All products live in `data/products/`.
 
 with Π_ε(μ) = [(μ²+ε)⁻² − (1+ε)⁻²] / [ε⁻² − (1+ε)⁻²]. Each w_j is the share of
 the centre-to-limb drop carried by its term, and I(0)/I(1) = 1 − Σ w. The
-equivalent expanded form, used by the closed-form light curves of
-SquishierPlanet and Elómë (`elome`, formerly MetalPlanet), is
+equivalent expanded form, used by closed-form light-curve codes such as Elómë
+(`elome`, formerly MetalPlanet), is
 
     I(μ)/I(1) = c0 + c2 μ² + c4 μ⁴ + Σ_k d_k (μ² + ε_k)⁻² .
 
@@ -27,11 +27,10 @@ hybrid4 profiles that are positive, monotonic, concave in μ² and with a convex
 slope in μ² (`ldhybrid.v1.HYBRID4_BASIS`; adopted 2026-10-14; hybrid4 weights
 on the monomial-pole shapes are w @ HYBRID4_BASIS). The q columns map these
 regions to the unit hypercube (uniform priors): hybrid2 and hybrid5 as
-`squishierplanet.laws.hybrid2_from_q` and `simplex_from_q`; hybrid4 with
+`ldhybrid.qspace.hybrid2_from_q` and `simplex_from_q`; hybrid4 with
 q1 = (1 − I(0))⁴, the analogue of Kipping's q1 (`ldhybrid.qspace`).
 
-> **Note:** hybrid2 uses ε = 0.36 from v1.0 on, as do SquishierPlanet
-> (`HYBRID2_EPS`; the old 0.208 is `HYBRID2_EPS_V0`) and Elómë (`elome`;
+> **Note:** hybrid2 uses ε = 0.36 from v1.0 on, as does Elómë (`elome`;
 > MetalPlanet ≥ v0.12.0 before its rename in v0.14.0). Do not use these
 > coefficients with MetalPlanet ≤ v0.11 (ε = 0.208).
 
