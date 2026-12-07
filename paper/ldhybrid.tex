@@ -118,8 +118,8 @@ about $3\sigma$ for two ultra-hot Jupiters
 even polynomial alone cannot follow \citep{kipping2026}.
 
 We have divided the problem into two papers. The companion paper derives the
-light-curve algorithm for circular and elliptical outlines and the placement
-of the poles, and it applies the laws to non-spherical planets. This paper
+light-curve algorithm for circular and elliptical outlines, provides code
+for it, and applies the laws to non-spherical planets. This paper
 treats the hybrid laws as limb-darkening laws and provides their coefficients.
 Since no rotationally oblate exoplanet has yet been detected, the main use of
 these tables will be circular planets, and every test in this paper uses a
@@ -177,8 +177,9 @@ weights suffice for a monotonic profile. The weights of the two laws therefore
 mean different things; the tables also give a basis-free form
 (Sect.~\ref{sec:tables}). The poles of hybrid4 and hybrid5 lie on the ladder
 $\varepsilon_k=\exp[(2\pi/\sqrt\gamma)(\sqrt{k+1/2}-\sqrt K)]$, $k=0,\dots,K-1$,
-which follows from discretising an exact representation of $\mu^{2\gamma}$ as a
-superposition of double poles in $\mu^2$ \citep{kipping2026}. Its poles cluster
+which places the poles as the nodes of a quadrature of an exact
+representation of a power of $\mu^2$ as a superposition of double poles in
+$\mu^2$ (Appendix~\ref{app:laws}). Its poles cluster
 exponentially towards the limb with the tapered spacing of the ``lightning''
 rational approximations of \citet{gopal2019} and \citet{herremans2023}, which
 likewise combine clustered poles with a low-degree polynomial; $K$ is the
@@ -197,9 +198,9 @@ $\sim1\ppm$, the level of the ambiguity in the model profile itself
 (Sect.~\ref{sec:lcerr}), and a transit constrains only one or two combinations
 of the weights (Sect.~\ref{sec:budget}). The single pole of hybrid2 has no
 analytic placement. We tuned it on 7524 model--passband combinations (198
-PHOENIX and MPS-ATLAS models in 38 passbands), which moved it from the value
-0.208, tuned on J-band PHOENIX profiles by \citet{kipping2026}, to
-$\varepsilon=0.36$ (Appendix~\ref{app:laws} tests this out of sample). All
+PHOENIX and MPS-ATLAS models in 38 passbands), which gives
+$\varepsilon=0.36$, the value \citet{kipping2026} adopts
+(Appendix~\ref{app:laws} tests it out of sample). All
 pole positions are fixed constants, so the laws are linear in their weights.
 
 \begin{figure}
@@ -1103,8 +1104,15 @@ $\gamma=1$ poles, or the same poles on the monomial-pole shapes $T$ of
 Appendix~\ref{app:laws}; weights from one definition give a wrong profile in a
 code that expects another. Weights on $T$ are $wB$, and $q$ values from any
 earlier basis must be recomputed from $w$. The hybrid4 $\Delta w$ corrections
-and weight spreads also refer to the curvature basis. The companion paper \citep{kipping2026} uses the same poles
-and basis \tbd{confirm}.
+and weight spreads also refer to the curvature basis. The companion paper \citep{kipping2026} uses the same poles,
+written as $\varepsilon_k=\exp[(8\pi/5)(\sqrt{k+1/2}-\sqrt2)]$, with
+monomial coefficients,
+$I=u_0+u_1\mu^2+u_2\mu^4+\sum_k u_{k+3}(\mu^2+\varepsilon_k)^{-2}$. With
+$v=wB$ the weights on $T$ and $N_k=\varepsilon_k^{-2}-(1+\varepsilon_k)^{-2}$,
+$u_1=2v_2$, $u_2=v_1-v_2$, $u_{k+3}=-v_{k+3}/N_k$, and $u_0$ follows from
+$I(1)=1$. Its hybrid2, $I=u_0+u_1\mu^2+u_2(\mu^2+\varepsilon)^{-2}$, has
+$u_1=w_1$ and $u_2=-w_2/N$, with $N=\varepsilon^{-2}-(1+\varepsilon)^{-2}$,
+and its $(q_1,q_2)$ are those of Sect.~\ref{sec:laws}.
 
 \begin{table*}
 \caption{Tables available at the CDS. Each grid has one file
@@ -1215,9 +1223,9 @@ the grid and need only numpy; their MLX versions are differentiable in the
 stellar parameters, for gradient-based samplers. The code is
 archived at \tbd{Zenodo DOI} under \tbd{licence}. The elementary
 light-curve code for the hybrid laws, for circular and elliptical planets, is
-that of the companion paper \citep{kipping2026} (\tbd{language, gradients,
-archive}); until it is available, any transit code that accepts a numerical
-radial profile can use the expanded form.
+\texttt{limbdarkfast} \citep{kipping2026}, in C++, Python, IDL, Julia, and
+Fortran (\url{https://github.com/davidkipping/limbdarkfast}). Any transit code
+that accepts a numerical radial profile can also use the expanded form.
 
 %======================================================================
 \section{Conclusions}
@@ -1304,7 +1312,7 @@ data bundle.
 \bibitem[{IRAC Instrument Team}(2021)]{irachandbook} IRAC Instrument and Instrument Support Teams 2021, IRAC Instrument Handbook, v4.0 (Pasadena: IPAC)
 \bibitem[{Kipping}(2010)]{kipping2010} Kipping, D. M. 2010, MNRAS, 408, 1758
 \bibitem[{Kipping}(2013)]{kipping2013} Kipping, D. M. 2013, MNRAS, 435, 2152
-\bibitem[{Kipping}(2026)]{kipping2026} Kipping, D. M. 2026, submitted to AAS Journals (arXiv:2612.00155)
+\bibitem[{Kipping}(2026)]{kipping2026} Kipping, D. M. 2026, arXiv e-prints, arXiv:2612.00155
 \bibitem[{Kostogryz} et~al.(2022)]{kostogryz2022} Kostogryz, N. M., Witzke, V., Shapiro, A. I., et~al. 2022, A\&A, 666, A60
 \bibitem[{Kostogryz} et~al.(2024)]{kostogryz2024} Kostogryz, N. M., Shapiro, A. I., Witzke, V., et~al. 2024, Nature Astronomy, 8, 929
 \bibitem[{Kostogryz} et~al.(2026)]{kostogryz2026} Kostogryz, N., Shapiro, A. I., Witzke, V., et~al. 2026, A\&A, accepted (arXiv:2606.21912)
@@ -1317,10 +1325,12 @@ data bundle.
 \bibitem[{Morello} et~al.(2017)]{morello2017} Morello, G., Tsiaras, A., Howarth, I. D., \& Homeier, D. 2017, AJ, 154, 111
 \bibitem[{Morello} et~al.(2020)]{morello2020} Morello, G., Claret, A., Martin-Lagarde, M., et~al. 2020, AJ, 159, 75
 \bibitem[{Neckel} \& {Labs}(1994)]{neckel1994} Neckel, H., \& Labs, D. 1994, Sol. Phys., 153, 91
+\bibitem[{Newman}(1964)]{newman1964} Newman, D. J. 1964, Michigan Math. J., 11, 11
 \bibitem[{Parviainen} \& {Aigrain}(2015)]{parviainen2015} Parviainen, H., \& Aigrain, S. 2015, MNRAS, 453, 3821
 \bibitem[{Patel} \& {Espinoza}(2022)]{patel2022} Patel, J. A., \& Espinoza, N. 2022, AJ, 163, 228
 \bibitem[{Seager} \& {Hui}(2002)]{seagerhui2002} Seager, S., \& Hui, L. 2002, ApJ, 574, 1004
 \bibitem[{Sing} et~al.(2026)]{sing2026} Sing, D. K., Lothringer, J. D., Valenti, J. A., et~al. 2026, AJ, accepted (arXiv:2609.00263)
+\bibitem[{Stahl}(2003)]{stahl2003} Stahl, H. 2003, Acta Math., 190, 241
 \bibitem[{V{\"o}gler} et~al.(2005)]{voegler2005} V{\"o}gler, A., Shelyag, S., Sch{\"u}ssler, M., et~al. 2005, A\&A, 429, 335
 \bibitem[{Vanderspek} et~al.(2018)]{vanderspek2018} Vanderspek, R., et~al. 2018, TESS Instrument Handbook (Cambridge, MA: MIT Kavli Institute)
 \bibitem[{Viani} et~al.(2018)]{viani2018} Viani, L. S., Basu, S., Ong J., M. J., Bonaca, A., \& Chaplin, W. J. 2018, ApJ, 858, 28
@@ -1415,6 +1425,63 @@ $\mu_{\rm min}$, at $\mu_{\rm min}=0.2$.}
 \end{table}
 
 \section{Construction of the hybrid laws}\label{app:laws}
+\paragraph{The pole ladder.} Let $x=\mu^2$. For $0<\alpha<1$ and $x\ge0$,
+\begin{equation}\label{eq:rep}
+x^\alpha=\frac{\sin\pi\alpha}{\pi(1+\alpha)}\int_0^\infty t^{\alpha-1}
+\left[1-\frac{t^2}{(x+t)^2}\right]{\rm d}t,
+\end{equation}
+as follows from the substitution $t=xu$ and
+$\int_0^\infty u^{\sigma-1}(1+u)^{-2}{\rm d}u=\Gamma(\sigma)\Gamma(2-\sigma)$.
+As a function of $x$ the integrand is a constant minus a double pole at
+$x=-t$, so a law made of a constant and $K$ terms $(x+\varepsilon_k)^{-2}$ is a
+quadrature rule for Eq.~(\ref{eq:rep}) with nodes $t=\varepsilon_k$, and placing
+the poles means choosing the nodes. For $t\gg x$ the bracket is a power series
+in $x/t$, so the polynomial part of the law absorbs the range $t\gtrsim1$ and
+poles are needed only for $t\lesssim1$. With $t=e^u$ and $x=e^v$ the integrand
+becomes $x^\alpha g(u-v)\,{\rm d}u$, with the kernel
+$g(s)=e^{\alpha s}(1+2e^s)/(1+e^s)^2$, whose Fourier transform is
+$J(\alpha-{\rm i}\omega)$, with $J(z)=\pi(1+z)/\sin\pi z$, by
+Eq.~(\ref{eq:rep}) continued to complex $\alpha$. A geometric ladder of
+step $h$ in $u$ is the trapezoid rule in $u$. By Poisson summation its
+relative error is a ripple, periodic in $\ln x$, of amplitude
+\begin{equation}
+\rho(h)\simeq\frac{2\,|J(\alpha-2\pi{\rm i}/h)|}{J(\alpha)}
+\approx\frac{8\pi}{h}\,\frac{\sin\pi\alpha}{1+\alpha}\,e^{-2\pi^2/h},
+\end{equation}
+where the first form matches the ripple of a long ladder to three significant
+figures. The error is relative, so the absolute error near $x\approx e^u$ is
+$\rho\,e^{\alpha u}$, and the nodes can be sparser towards the limb
+($u\to-\infty$), where $x^\alpha$ is small. Requiring the same absolute error
+$e^{-\Phi}$ at every $u\le0$, and keeping only the exponential factor of
+$\rho$, gives the local step $2\pi^2/h(u)=\Phi+\alpha u$, that is a node
+density $n(u)=(\Phi+\alpha u)/(2\pi^2)$. It vanishes at $u=-\Phi/\alpha$,
+where $x^\alpha$ itself falls below the error, and the polynomial takes over
+at $u=0$. The number of poles is then $K=\int_{-\Phi/\alpha}^0n\,{\rm
+d}u=\Phi^2/(4\pi^2\alpha)$, so $\Phi=2\pi\sqrt{\alpha K}$. Placing one
+node at the middle of each unit of the cumulative count,
+$(\Phi+\alpha u_k)^2/(4\pi^2\alpha)=k+\tfrac12$, gives
+\begin{equation}\label{eq:ladder}
+\varepsilon_k=\exp\left[\frac{2\pi}{\sqrt\alpha}\left(\sqrt{k+\tfrac12}
+-\sqrt K\right)\right],\qquad k=0,\dots,K-1,
+\end{equation}
+the ladder of Sect.~\ref{sec:laws} with $\gamma=\alpha$. Its predicted
+error, $(4\Phi/\pi)[\sin\pi\alpha/(1+\alpha)]\,e^{-\Phi}$, decays as
+$e^{-2\pi\sqrt{\alpha K}}$, the rate of the best rational approximation of
+$x^\alpha$ on $[0,1]$ of degree $K$ \citep{stahl2003}. Clustering the poles
+geometrically towards the singularity is also the construction of
+\citet{newman1964} for $|x|$.
+
+Equation~(\ref{eq:ladder}) minimises the maximum error in intensity. A light
+curve integrates the intensity error over the planet's footprint, so an error
+confined to $x<t_0$ costs $\int_0^{t_0}x^\alpha{\rm d}x\propto t_0^{\alpha+1}$
+rather than $t_0^\alpha$, or $t_0^{\alpha+1/2}$ in an area-weighted
+least-squares norm. For light curves the ladder therefore behaves as if
+$\gamma\approx\alpha+\tfrac12$ to $\alpha+1$, which for the $\mu^{1/2}$,
+$\mu$, and $\mu^{3/2}$ terms of the four-term law ($\alpha=\tfrac14$,
+$\tfrac12$, $\tfrac34$) spans $\gamma\approx0.75$--1.75. This step is
+heuristic. We take $\gamma=1$ for hybrid5 and tune $\gamma$ within this range
+for hybrid4.
+
 \paragraph{The hybrid4 ladder.} Scaling $\ln\varepsilon_k$ of the
 $\gamma=1$ ladder by a common factor $\kappa$, equivalent to
 $\gamma=1/\kappa^2$, the median light-curve error of hybrid4 on the method
@@ -1433,9 +1500,8 @@ On 200 further models (8100 model--passband combinations, outside the method
 study) the median error is 1.8\ppm{} for $\kappa=0.8$, against 5.8\ppm{} for
 $\gamma=1$ and 2.0\ppm{} for the four-term law. We adopt $\kappa=0.8$, i.e.
 $\gamma=25/16$. For hybrid5 the same scan is flat ($\kappa=0.7$--1.0 changes
-the median error by less than 0.1\ppm), so we keep $\gamma=1$ there. With
-$\gamma\ne1$ the ladder no longer discretises a profile we fit; it is a
-parametrisation of the pole spacing.
+the median error by less than 0.1\ppm), so we keep $\gamma=1$ there. Both
+values lie inside the range of $\gamma$ suggested by the derivation above.
 
 \paragraph{The hybrid2 pole.} To test the pole of hybrid2 out of sample, we
 tuned it on PHOENIX alone, which gives $\varepsilon=0.34$, and on MPS-ATLAS
