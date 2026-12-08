@@ -35,10 +35,10 @@ $(\mu^2+\varepsilon)^{-2}$ with fixed $\varepsilon>0$ give transit light curves
 in elementary form, without elliptic or special functions. A companion paper
 shows that this holds for planets of any elliptical outline as well as for
 circular ones. The laws are linear in their coefficients.}
-{We provide theoretical coefficients for three such laws, hybrid2, hybrid4, and
-hybrid5, for the passbands used in transit observations, in the manner of the
-tables of Claret and collaborators. Their main use is the modelling of circular
-planets.}
+{Here, we provide theoretical coefficients for three such laws, hybrid2,
+hybrid4, and hybrid5, for the passbands used in transit observations, in the
+manner of the tables of Claret and collaborators. Their main use is the
+modelling of circular planets.}
 {We integrated the specific intensities of spherical PHOENIX-ACES models and of
 plane-parallel MPS-ATLAS models (two sets) over 41 passbands with photon
 weighting. We placed the limb of the spherical models at the maximum intensity
@@ -56,7 +56,7 @@ percentiles 4--12\ppm), power-2 to 7--8\ppm, and hybrid2 and the quadratic law
 to 40--50\ppm. With fixed coefficients, the transit depths that these three
 laws give are biased by at most 1.1\ppm{} in our test cases, against up to
 97\ppm{} for the quadratic law, and freeing the quadratic coefficients does not
-remove this bias; with free coefficients the four-term law is the least
+remove this bias. With free coefficients, the four-term law is the least
 biased. The law errors of the best laws are comparable to the
 errors from interpolation and much smaller than the differences between model
 grids (median 87\ppm). Two conventions matter as much as the model grids:
@@ -82,82 +82,104 @@ techniques: photometric -- methods: numerical}
 Theoretical limb-darkening coefficients are a standard ingredient of transit
 and eclipse modelling. They describe the specific intensity $I(\mu)$ across
 the stellar disc, where $\mu=\cos\theta$ is the cosine of the angle between
-the line of sight and the surface normal; at projected radius $r$ (in units of
-the stellar radius) $\mu^2=1-r^2$. Since \citet{claret2000} introduced the four-term law and
-fitted it across the ATLAS grid, tables of coefficients for successive laws,
-model atmospheres, and passbands have followed
+the line of sight and the surface normal. At projected radius $r$ (in units of
+the stellar radius), $\mu^2=1-r^2$. Since \citet{claret2000} introduced the
+four-term law and fitted it across the ATLAS grid, tables of coefficients for
+successive laws, model atmospheres, and passbands have followed
 \citep{claretbloemen2011,claret2012,claret2013,claret2017,claret2018,claretsouthworth2022,claretsouthworth2023,claret2025}.
+
 Limb darkening biases the planet-to-star radius ratio, the impact parameter,
 and the stellar density derived from a transit, and does so chromatically in
 transmission spectra
-\citep{csizmadia2013,espinoza2015,espinoza2016,morello2017,patel2022}. The
-choice of law has so far been driven by accuracy. For plane-parallel models
-the four-term law represents the model intensities best. Among two-parameter
-laws, the power-2 law \citep{hestroffer1997}, introduced to transit work by
-\citet{morello2017}, is the most accurate
+\citep{csizmadia2013,espinoza2015,espinoza2016,morello2017,patel2022}. Thus
+far, the choice of law has been driven by accuracy. For plane-parallel models
+the four-term law represents the model intensities best, and amongst
+two-parameter laws the power-2 law \citep{hestroffer1997}, introduced to
+transit work by \citet{morello2017}, is the most accurate
 \citep{maxted2018,claretsouthworth2022}.
 
-A second consideration is computability. For a circular planet, the light
-curves of the polynomial laws are given in closed form by elliptic integrals
-\citep{mandelagol2002,agol2020}, and those of the four-term law by series in
-special functions \citep{mandelagol2002}. The power-2 law has accurate
-approximations \citep{maxtedgill2019} and, recently, an exact form in
-hypergeometric functions \citep{chishtie2025}. We call a light curve
-\emph{elementary} when it needs only algebraic, logarithmic, and inverse
-trigonometric functions. Laws whose intensity is an even polynomial in $\mu$
-plus double poles in $\mu^2$ placed outside the stellar disc,
-$(\mu^2+\varepsilon)^{-2}$ with $\varepsilon>0$, have elementary light curves.
-A companion paper \citep{kipping2026} shows that this remains true for a planet
-of elliptical outline. That is the projected shape of an oblate, rotating, or tidally
-deformed planet \citep{seagerhui2002,barnesfortney2003,carterwinn2010,zhu2014,akinsanmi2020},
-for which current tools integrate numerically
-\citep{cassese2024,liu2025}. Rotational oblateness has so far given only upper
-limits \citep{zhu2014,liu2025}, and tidal deformation has been measured at
-about $3\sigma$ for two ultra-hot Jupiters
-\citep{barros2022,akinsanmi2024}. The double poles restore the steep limb that an
-even polynomial alone cannot follow \citep{kipping2026}.
+However, accuracy is not the only consideration - computability matters too.
+For a circular planet, the light curves of the polynomial laws are given in
+closed form by elliptic integrals \citep{mandelagol2002,agol2020}, and those
+of the four-term law by series in special functions \citep{mandelagol2002}.
+The power-2 law has accurate approximations \citep{maxtedgill2019} and,
+recently, an exact form in hypergeometric functions \citep{chishtie2025}. We
+call a light curve \emph{elementary} when it needs only algebraic,
+logarithmic, and inverse trigonometric functions.
 
-We have divided the problem into two papers. The companion paper derives the
-light-curve algorithm for circular and elliptical outlines, provides code
-for it, and applies the laws to non-spherical planets. This paper
-treats the hybrid laws as limb-darkening laws and provides their coefficients.
-Since no rotationally oblate exoplanet has yet been detected, the main use of
-these tables will be circular planets, and every test in this paper uses a
-circular planet. For circular planets the hybrid laws share with the quadratic
-and four-term laws the advantages of linearity in the coefficients: convex
-constrained fits, analytic marginalisation under Gaussian priors, and
-coefficient spectra that integrate exactly to any passband. Two properties are
-specific to them. Their light curve is elementary, and all their basis shapes
-decrease monotonically, so non-negative weights summing to at most one give a
-positive, monotonic profile; the fits lie inside these simplices, so
-interpolated coefficients and uniform priors stay physical. For hybrid4 we
-choose the basis so that the simplex is exactly the set of profiles that are
-also concave in $\mu^2$ with a convex slope, two conditions the model profiles
-meet away from the extreme limb, and it maps to the unit hypercube like the
-$q_1$, $q_2$ of \citet{kipping2013}. With
-tabulated coefficients, their four- and five-parameter members are as accurate
-as the four-term law.
+Laws whose intensity is an even polynomial in $\mu$ plus double poles in
+$\mu^2$ placed outside the stellar disc, $(\mu^2+\varepsilon)^{-2}$ with
+$\varepsilon>0$, have elementary light curves. The double poles restore the
+steep limb that an even polynomial alone cannot follow \citep{kipping2026}.
+Indeed, a companion paper \citep{kipping2026} shows that the light curve
+remains elementary for a planet of elliptical outline. That is the projected
+shape of an oblate, rotating, or tidally deformed planet
+\citep{seagerhui2002,barnesfortney2003,carterwinn2010,zhu2014,akinsanmi2020},
+for which current tools integrate numerically \citep{cassese2024,liu2025}.
+Rotational oblateness has so far given only upper limits
+\citep{zhu2014,liu2025}, and tidal deformation has been measured at about
+$3\sigma$ for two ultra-hot Jupiters \citep{barros2022,akinsanmi2024}.
 
-This paper provides, for the hybrid laws, what Claret's papers provide for the
-standard ones: coefficients for a broad range of stellar parameters and for the
-passbands of transit work, with quantified fit quality. We fitted the
-quadratic, power-2, and four-term laws in the same way only as a baseline:
-comparing laws on the same profiles with the same fit separates the error of a
-law from that of a fitting method. Their tables are released so that the
-comparison can be reproduced, not to replace the published tables for those
-laws. Appendix~\ref{app:validation} validates the pipeline against published
-coefficients.
+We have thus divided the problem into two papers. The companion paper derives
+the light-curve algorithm for circular and elliptical outlines, provides code
+for it, and applies the laws to non-spherical planets. In this work, we treat
+the hybrid laws as limb-darkening laws and provide their coefficients. Since no
+rotationally oblate exoplanet has yet been detected, the main use of these
+tables will be circular planets, and every test in this work uses a circular
+planet.
+
+For circular planets the hybrid laws share with the quadratic and four-term
+laws the advantages of linearity in the coefficients: convex constrained fits,
+analytic marginalisation under Gaussian priors, and coefficient spectra that
+integrate exactly to any passband. Two properties are specific to them. First,
+their light curve is elementary. Second, all their basis shapes decrease
+monotonically, so non-negative weights summing to at most one give a positive,
+monotonic profile. The fits lie inside these simplices, and thus interpolated
+coefficients and uniform priors stay physical. For hybrid4 we choose the basis
+so that the simplex is exactly the set of profiles that are also concave in
+$\mu^2$ with a convex slope, two conditions the model profiles meet away from
+the extreme limb, and it maps to the unit hypercube like the $q_1$, $q_2$ of
+\citet{kipping2013}.
+
+Despite these properties, the hybrid laws have thus far lacked the one
+ingredient that makes a law usable in practice - tabulated coefficients.
+Without them, the coefficients must be fitted freely or computed afresh from
+model atmospheres. In this work, we ask then - how accurately can the hybrid
+laws reproduce realistic stellar intensity profiles, and how do they compare
+with the laws in common use? We will show that, with tabulated coefficients,
+their four- and five-parameter members are as accurate as the four-term law.
+
+To address this, we here provide for the hybrid laws what Claret's papers
+provide for the standard ones: coefficients for a broad range of stellar
+parameters and for the passbands of transit work, with quantified fit quality.
+We fitted the quadratic, power-2, and four-term laws in the same way, but only
+as a baseline. Comparing laws on the same profiles with the same fit separates
+the error of a law from that of a fitting method. Their tables are released so
+that the comparison can be reproduced, not to replace the published tables for
+those laws.
+
+In Sect.~\ref{sec:laws}, we define the laws and their physical regions. We then
+describe the model atmospheres and passbands (Sect.~\ref{sec:models}) and the
+fitting method (Sect.~\ref{sec:method}), before assessing the quality of the
+fits (Sect.~\ref{sec:quality}) and of the transit light curves they produce
+(Sect.~\ref{sec:lc}). In Sect.~\ref{sec:obs}, we compare the predictions with
+observations, and in Sect.~\ref{sec:budget} we assemble an error budget and
+our recommendations. Section~\ref{sec:tables} describes the tables, and
+finally, in Sect.~\ref{sec:discussion}, we discuss our results.
+Appendix~\ref{app:validation} validates the pipeline against published
+coefficients, and Appendix~\ref{app:laws} gives the construction of the laws.
 
 %======================================================================
 \section{The laws}\label{sec:laws}
 %======================================================================
-All laws are written as
+Let us write every law in the same form,
 \begin{equation}
 \frac{I(\mu)}{I(1)}=1-\sum_j w_j\,T_j(\mu),
 \end{equation}
 where each shape $T_j$ decreases monotonically from 1 at the limb ($\mu=0$) to
-0 at the centre ($\mu=1$). Then $w_j$ is the fraction of the centre-to-limb drop
-carried by term $j$, and $I(0)/I(1)=1-\sum_j w_j$. With the normalised pole term
+0 at the centre ($\mu=1$). Then $w_j$ is simply the fraction of the
+centre-to-limb drop carried by term $j$, and $I(0)/I(1)=1-\sum_j w_j$. With
+the normalised pole term
 \begin{equation}
 \Pi_\varepsilon(\mu)=\frac{(\mu^2+\varepsilon)^{-2}-(1+\varepsilon)^{-2}}{\varepsilon^{-2}-(1+\varepsilon)^{-2}},
 \end{equation}
@@ -170,38 +192,42 @@ at $\mu\approx0.64\sqrt\varepsilon$ (Fig.~\ref{fig:basis}), the three laws are
 \end{align}
 For hybrid4, $S_1=1-\mu^2$ and $S_2=(1-\mu^2)^2$, and $S_3$ and $S_4$ are
 combinations of its two pole terms with small polynomial parts, dominated by
-the inner and the outer pole; they are defined below and in
+the inner and the outer pole. They are defined below and in
 Appendix~\ref{app:laws}. The polynomial pair of hybrid5 spans the same space as
 $\{1-\mu^2,1-\mu^4\}$, and both its shapes are monotonic, so non-negative
-weights suffice for a monotonic profile. The weights of the two laws therefore
-mean different things; the tables also give a basis-free form
-(Sect.~\ref{sec:tables}). The poles of hybrid4 and hybrid5 lie on the ladder
+weights suffice for a monotonic profile. The weights of the two laws thus mean
+different things, and the tables also give a basis-free form
+(Sect.~\ref{sec:tables}).
+
+The poles of hybrid4 and hybrid5 lie on the ladder
 $\varepsilon_k=\exp[(2\pi/\sqrt\gamma)(\sqrt{k+1/2}-\sqrt K)]$, $k=0,\dots,K-1$,
 which places the poles as the nodes of a quadrature of an exact
 representation of a power of $\mu^2$ as a superposition of double poles in
-$\mu^2$ (Appendix~\ref{app:laws}). Its poles cluster
-exponentially towards the limb with the tapered spacing of the ``lightning''
-rational approximations of \citet{gopal2019} and \citet{herremans2023}, which
-likewise combine clustered poles with a low-degree polynomial; $K$ is the
-number of poles and $\gamma$ sets how strongly they cluster. For hybrid5
-($K=3$) we use $\gamma=1$, which gives $\varepsilon=0.0015966$, 0.041275, and
-0.38743. For hybrid4 ($K=2$), $\gamma=1$ puts the inner pole at
-$\varepsilon=0.0118$, where it acts only at $\mu\lesssim0.1$, and spends one of
-four parameters on a part of the limb that a transit barely samples. We
-therefore treat $\gamma$ as a tuning constant for hybrid4 and use
+$\mu^2$ (Appendix~\ref{app:laws}). Here $K$ is the number of poles and $\gamma$
+sets how strongly they cluster. The poles cluster exponentially towards the
+limb, with the tapered spacing of the ``lightning'' rational approximations of
+\citet{gopal2019} and \citet{herremans2023}, which likewise combine clustered
+poles with a low-degree polynomial. For hybrid5 ($K=3$) we use $\gamma=1$,
+which gives $\varepsilon=0.0015966$, 0.041275, and 0.38743.
+
+For hybrid4 ($K=2$), however, $\gamma=1$ puts the inner pole at
+$\varepsilon=0.0118$, where it acts only at $\mu\lesssim0.1$, and thus spends
+one of four parameters on a part of the limb that a transit barely samples.
+Accordingly, we treat $\gamma$ as a tuning constant for hybrid4 and use
 $\gamma=25/16$, which gives $\varepsilon=0.028601$ and 0.38582 and lowers the
 median light-curve error on the method study (Sect.~\ref{sec:fitting}) from
-5.0 to 1.9\ppm; Appendix~\ref{app:laws} gives the tuning and its
-out-of-sample tests. The light curve is elementary for any $\varepsilon>0$. We
-stop at $K=3$, because hybrid5 already reproduces the model light curves to
-$\sim1\ppm$, the level of the ambiguity in the model profile itself
-(Sect.~\ref{sec:lcerr}), and a transit constrains only one or two combinations
-of the weights (Sect.~\ref{sec:budget}). The single pole of hybrid2 has no
-analytic placement. We tuned it on 7524 model--passband combinations (198
-PHOENIX and MPS-ATLAS models in 38 passbands), which gives
-$\varepsilon=0.36$, the value \citet{kipping2026} adopts
-(Appendix~\ref{app:laws} tests it out of sample). All
-pole positions are fixed constants, so the laws are linear in their weights.
+5.0 to 1.9\ppm. Appendix~\ref{app:laws} gives the tuning and its
+out-of-sample tests. The light curve is, in any case, elementary for any
+$\varepsilon>0$. We stop at $K=3$, because hybrid5 already reproduces the model
+light curves to $\sim1\ppm$, the level of the ambiguity in the model profile
+itself (Sect.~\ref{sec:lcerr}), and a transit constrains only one or two
+combinations of the weights (Sect.~\ref{sec:budget}).
+
+The single pole of hybrid2 has no analytic placement. We tuned it on 7524
+model--passband combinations (198 PHOENIX and MPS-ATLAS models in 38
+passbands), which gives $\varepsilon=0.36$, the value \citet{kipping2026}
+adopts (Appendix~\ref{app:laws} tests it out of sample). All pole positions are
+fixed constants, and thus the laws are linear in their weights.
 
 \begin{figure}
 \centering
@@ -217,47 +243,47 @@ convex combination of these five.}
 \label{fig:basis}
 \end{figure}
 
-The light curve is elementary for the following reason. For a circular
-star the flux blocked by an occulting region $A$ is, by Green's theorem in
-polar coordinates centred on the star,
-$\iint_A I\,r\,{\rm d}r\,{\rm d}\theta=\oint_{\partial A}G(r)\,{\rm d}\theta$
+Why, then, is the light curve elementary? Consider a circular star. By
+Green's theorem in polar coordinates centred on the star, the flux blocked by
+an occulting region $A$ is
+$\iint_A I\,r\,{\rm d}r\,{\rm d}\theta=\oint_{\partial A}G(r)\,{\rm d}\theta$,
 with $G(r)=\int_0^rI(r')\,r'\,{\rm d}r'$. For $I\propto(1-r^2)^k$, $G$ is a
-polynomial in $r^2$; for a double pole $(\mu^2+\varepsilon)^{-2}=
+polynomial in $r^2$, and for a double pole $(\mu^2+\varepsilon)^{-2}=
 (1+\varepsilon-r^2)^{-2}$ it is rational in $r^2$. A circular or elliptical
 boundary arc has a rational parametrisation in which $r^2$ and ${\rm
-d}\theta$ are rational, so the integrand is rational and the integral
-elementary. An odd power of $\mu$ puts $(1-r^2)^{3/2}$ into $G$, and a simple
-pole a logarithm; along the arc these lead to elliptic integrals and
-non-elementary functions. The companion paper \citep{kipping2026} carries this
-through for elliptical outlines.
+d}\theta$ are rational, so the integrand is rational and the integral is thus
+elementary. In contrast, an odd power of $\mu$ puts $(1-r^2)^{3/2}$ into $G$,
+and a simple pole a logarithm, and along the arc these lead to elliptic
+integrals and non-elementary functions. The companion paper
+\citep{kipping2026} carries this through for elliptical outlines.
 
 Linearity, which the hybrid laws share with the quadratic and four-term
-laws, has three consequences used below. Firstly, physical conditions on the
-profile are linear inequalities in $w$, so the physical region is convex and a
-constrained fit is a convex quadratic programme with a unique optimum.
-Secondly, an unconstrained least-squares fit is a fixed linear map of the
-intensity data, so per-wavelength coefficients integrate exactly to band
-coefficients (Sect.~\ref{sec:spectra}). Thirdly, for a given transit geometry
-the light curve is linear in $w$, so with Gaussian priors the coefficients can
-be marginalised analytically, conditionally on the geometry, as for the
-polynomial laws of \citet{agol2020}.
+laws, has three consequences used in what follows: 1) physical conditions on
+the profile are linear inequalities in $w$, so the physical region is convex
+and a constrained fit is a convex quadratic programme with a unique optimum,
+2) an unconstrained least-squares fit is a fixed linear map of the intensity
+data, so per-wavelength coefficients integrate exactly to band coefficients
+(Sect.~\ref{sec:spectra}), and, 3) for a given transit geometry the light curve
+is linear in $w$, so with Gaussian priors the coefficients can be marginalised
+analytically, conditioned upon the geometry, as for the polynomial laws of
+\citet{agol2020}.
 
 Following \citet{kipping2013}, we call a profile physical if it satisfies
 (I) $I\ge0$ and (II) $I$ does not decrease from the limb to the centre. For
 hybrid2 the region of conditions I--II is the triangle with vertices
-$(w_1,w_2)=(0,0)$, $(-0.1246,1.1246)$, and $(1.2010,-0.2010)$; its three edges
-are zero limb intensity ($w_1+w_2=1$), zero slope at the disc centre, and zero
-slope at the limb. The quadratic law has such a triangle too
-\citep{kipping2013}. What is specific to the hybrid laws is that all their
+$(w_1,w_2)=(0,0)$, $(-0.1246,1.1246)$, and $(1.2010,-0.2010)$. Its three
+edges are zero limb intensity ($w_1+w_2=1$), zero slope at the disc centre,
+and zero slope at the limb. The quadratic law has such a triangle
+too \citep{kipping2013}. What is specific to the hybrid laws is that all their
 shapes decrease monotonically, so non-negative weights with $\sum w_j\le1$
-guarantee a physical profile, and the fits fall inside this simplex. For
-hybrid5 the simplex is sufficient but not complete: it fills about 8\% of the
-volume of the region of conditions I--II, which also holds profiles with a
+guarantee a physical profile, and the fits fall inside this simplex.
+
+For hybrid5 the simplex is sufficient but not complete. It fills about 8\% of
+the volume of the region of conditions I--II, which also holds profiles with a
 negative weight offset by the others. We restrict the hybrid5 fits to it, and
 it binds in 0.5\% of the $r$-weighted PHOENIX fits (Sect.~\ref{sec:fitting}).
-
-For hybrid4 we choose the basis so that the simplex is exact for a stricter
-set of conditions. Writing $x=\mu^2$, we add that the profile is concave in
+For hybrid4, instead, we choose the basis so that the simplex is exact for a
+stricter set of conditions. Writing $x=\mu^2$, we add that the profile is concave in
 $\mu^2$ and that its slope is convex: (III) ${\rm d}^2I/{\rm d}x^2\le0$ and
 (IV) ${\rm d}^3I/{\rm d}x^3\ge0$ on $0\le x\le1$. For hybrid4, conditions
 I--IV reduce to five linear inequalities in four weights, which bound a
@@ -268,18 +294,20 @@ is practical: a box prior on the sampling coordinates below covers this
 region uniformly with no rejected draws, and interpolated weights cannot leave
 it.
 
-Conditions III and IV are an assumption about the profile, not a physical
-requirement. They hold for every physical quadratic profile, for every power-2
-profile with exponent at most 2 (as all our power-2 fits have), and for
-any profile that is increasing and concave in $\mu$ with a non-negative third
-derivative in $\mu$. The polynomial representations of the observed solar
-profile by \citet{neckel1994} satisfy them at 29 of their 30
-wavelengths (at 366\,nm condition IV fails marginally at $\mu>0.98$). The MPS-ATLAS Set~2 band profiles satisfy them at every
-tabulated $\mu$, except for 0.002\% of them, in blue bands at $\mu\le0.03$.
-The PHOENIX profiles violate them at the spherical limb. Estimated from finite
-differences on the model nodes, III fails somewhere in 15.7\% and IV in
-99.2\% of the PHOENIX band profiles, but at $\mu\ge0.05$ in 4.2\% and
-13.1\%, and at $\mu\ge0.1$ in 0.07\% and 0.19\%. The conditions also fail
+We stress that conditions III and IV are an assumption about the profile, not
+a physical requirement. They hold for every physical quadratic profile, for
+every power-2 profile with exponent at most 2 (as all our power-2 fits have),
+and for any profile that is increasing and concave in $\mu$ with a
+non-negative third derivative in $\mu$. The polynomial representations of the
+observed solar profile by \citet{neckel1994} satisfy them at 29 of their 30
+wavelengths (at 366\,nm condition IV fails marginally at $\mu>0.98$). The
+MPS-ATLAS Set~2 band profiles satisfy them at every tabulated $\mu$, except
+for 0.002\% of them, in blue bands at $\mu\le0.03$.
+
+The PHOENIX profiles, however, violate them at the spherical limb. Estimated
+from finite differences on the model nodes, III fails somewhere in 15.7\% and
+IV in 99.2\% of the PHOENIX band profiles, but at $\mu\ge0.05$ in 4.2\% and
+13.1\%, and at $\mu\ge0.1$ in only 0.07\% and 0.19\%. The conditions also fail
 in the Wien regime of cool stars (a grey atmosphere of 3000\,K violates
 III at $\mu>0.14$ at 300\,nm), which matters for coefficient spectra in the
 ultraviolet (Sect.~\ref{sec:spectra}), and in limb-brightened
@@ -288,30 +316,32 @@ profiles locally steeper than $\mu^2$, such as $I=\mu^4$. It fills 9\% of the
 volume of the hybrid4 region of conditions I--II, and 96\% of the excluded
 volume is convex in $\mu^2$ somewhere.
 
-The conditions never bind for MPS-ATLAS. Of the $r$-weighted PHOENIX fits,
-128 (0.19\%) lie on a face of the simplex, 123 of them on condition IV at
-the limb. These are the metal-poor models at 2300--2600\,K in blue and visual
-bands whose profiles brighten towards the limb (Sect.~\ref{sec:quality});
-a fit restricted only by conditions I--II would lower their median
-light-curve error from 26 to 15\ppm. The fits uniform in $\mu$, which weight the limb
-more, meet condition IV much more often: 12\,541 of them (18.6\%), almost all
-at the disc centre, at all temperatures and mostly at 3--5\,$\mu$m (62--74\% of
-the rows in NIRSpec G395H and IRAC channel~2). Here the added condition, not
-physicality, shapes the fit. Relaxing it to I--II lowers the residual
-$\sigma_\mu$ by a median of only 0.2\% (at most 25\%), but raises the median
-light-curve error from 47 to 76\ppm. Because the quadratic
-and four-term fits are restricted only by conditions I--II, the comparisons of
-Tables~\ref{tab:weighting} and \ref{tab:quality} are slightly conservative for
-hybrid4. With three poles the third derivative of hybrid5 involves three
-functions, the argument of Appendix~\ref{app:laws} fails, and the region of
-conditions I--IV is not a simplex, so hybrid5 keeps the simplex above. On it
-condition IV holds automatically, and all tabulated hybrid5 fits also satisfy
-III (all PHOENIX and 60\,000 MPS-ATLAS rows checked).
+In practice, the conditions never bind for MPS-ATLAS. Of the $r$-weighted
+PHOENIX fits, 128 (0.19\%) lie on a face of the simplex, 123 of them on
+condition IV at the limb. These are the metal-poor models at 2300--2600\,K in
+blue and visual bands whose profiles brighten towards the limb
+(Sect.~\ref{sec:quality}). A fit restricted only by conditions I--II would
+lower their median light-curve error from 26 to 15\ppm.
 
-Linear (barycentric) interpolation of tabulated weights forms convex
-combinations and so stays inside these simplices; higher-order (e.g. cubic)
-interpolation does not. Four-term fits, by contrast, have coefficients of
-mixed sign, and their physical region has no simple form.
+The fits uniform in $\mu$, which weight the limb more, meet condition IV much
+more often: 12\,541 of them (18.6\%), almost all at the disc centre, at all
+temperatures, and mostly at 3--5\,$\mu$m (62--74\% of the rows in NIRSpec
+G395H and IRAC channel~2). Here the added condition, not physicality, shapes
+the fit. Relaxing it to I--II lowers the residual $\sigma_\mu$ by a median of
+only 0.2\% (at most 25\%), but raises the median light-curve error from 47 to
+76\ppm. Because the quadratic and four-term fits are restricted only by
+conditions I--II, the comparisons of Tables~\ref{tab:weighting} and
+\ref{tab:quality} are thus slightly conservative for hybrid4.
+
+With three poles the third derivative of hybrid5 involves three functions, the
+argument of Appendix~\ref{app:laws} fails, and the region of conditions I--IV
+is not a simplex. Accordingly, hybrid5 keeps the simplex above. On it
+condition IV holds automatically, and all tabulated hybrid5 fits also satisfy
+III (all PHOENIX and 60\,000 MPS-ATLAS rows checked). Linear (barycentric)
+interpolation of tabulated weights forms convex combinations and so stays
+inside these simplices, whereas higher-order (e.g. cubic) interpolation does
+not. Four-term fits, by contrast, have coefficients of mixed sign, and their
+physical region has no simple form.
 
 For sampling we map each region to the unit hypercube, as \citet{kipping2013}
 does for the quadratic law. For hybrid2,
@@ -324,19 +354,21 @@ covers every physical quadratic profile, whereas ours covers only the hybrid4
 profiles that also satisfy III and IV. For hybrid5 we use stick-breaking of
 the simplex, $w_j=(1-q_j^{1/(n+1-j)})\prod_{i<j}q_i^{1/(n+1-i)}$. All three
 maps give uniform priors over the regions, and the tables list $q$ beside $w$.
-A uniform prior on a simplex is not uninformative about the profile: the
-density of the depth $s$ grows as $s^{n-1}$ for $n$ weights, so weak limb
-darkening is disfavoured. For hybrid4 the uniform prior implies 90\% intervals
-of 0.65--0.94 for $h'_1=I(2/3)$, 0.11--0.38 for $h'_2=I(2/3)-I(1/3)$, and
-0.01--0.52 for $I(0)$, with $P(I(0)>0.7)=0.8\%$; for hybrid5 the intervals
-are 0.58--0.93, 0.08--0.32, and 0.01--0.45. These cover the optical profiles
-of FGKM dwarfs, but not the flatter infrared ones: in NIRSpec G395H the
-tabulated hybrid4 fits have $h'_1\approx0.95$ and $I(0)=0.68$--0.76
-($q_1\sim10^{-3}$--$10^{-2}$), and nearly all lie above the 95th percentile
-of the prior in $I(0)$. Replacing
-$q_1=s^4$ by $q_1=s$ makes the hybrid4 prior flat in $I(0)$. For free fits
-in the infrared a prior centred on the tables, with a covariance widened to
-the model uncertainties (Sect.~\ref{sec:budget}), is the better default.
+
+One might naively assume that a uniform prior on a simplex is uninformative
+about the profile. It is not: the density of the depth $s$ grows as $s^{n-1}$
+for $n$ weights, so weak limb darkening is disfavoured a-priori. For hybrid4
+the uniform prior implies 90\% intervals of 0.65--0.94 for $h'_1=I(2/3)$,
+0.11--0.38 for $h'_2=I(2/3)-I(1/3)$, and 0.01--0.52 for $I(0)$, with
+$P(I(0)>0.7)=0.8\%$. For hybrid5 the intervals are 0.58--0.93, 0.08--0.32, and
+0.01--0.45. These cover the optical profiles of FGKM dwarfs, but not the
+flatter infrared ones. In NIRSpec G395H, for example, the tabulated hybrid4
+fits have $h'_1\approx0.95$ and $I(0)=0.68$--0.76 ($q_1\sim10^{-3}$--$10^{-2}$),
+and nearly all lie above the 95th percentile of the prior in $I(0)$.
+Replacing $q_1=s^4$ by $q_1=s$ makes the hybrid4 prior flat in $I(0)$. For
+free fits in the infrared, though, a prior centred on the tables, with a
+covariance widened to the model uncertainties (Sect.~\ref{sec:budget}), is the
+better default.
 
 %======================================================================
 \section{Model atmospheres and passbands}\label{sec:models}
@@ -344,14 +376,16 @@ the model uncertainties (Sect.~\ref{sec:budget}), is the better default.
 We used two families of 1D models, restricted to dwarfs and subgiants. The
 first is PHOENIX-ACES-AGSS-COND SpecInt v3.0 \citep{husser2013}: models with
 the ACES equation of state, the abundances of \citet{asplund2009}, and dust
-condensation in which the condensed dust contributes no opacity (COND), whose specific intensities (SpecInt) are
-those of the \citet{husser2013} grid extended to 5.5\,$\mu$m,
-from spherical models with 78 $\mu$ points and 1\,\AA{} sampling, the grid
-also used by LDTk \citep{parviainen2015}. We used 1682
-models with $2300\le\teff\le7400$\,K, $3.5\le\log g\le5.5$, and
-$-2\le[{\rm M/H}]\le+1$. The PHOENIX-COND models used by
+condensation in which the condensed dust contributes no opacity (COND). Their
+specific intensities (SpecInt) are those of the \citet{husser2013} grid
+extended to 5.5\,$\mu$m, from spherical models with 78 $\mu$ points and
+1\,\AA{} sampling, the grid also used by LDTk \citep{parviainen2015}. We used
+1682 models with $2300\le\teff\le7400$\,K, $3.5\le\log g\le5.5$, and
+$-2\le[{\rm M/H}]\le+1$. We note that the PHOENIX-COND models used by
 \citet{claret2012,claret2013} and \citet{claretsouthworth2023} are a different
-grid. The second family is MPS-ATLAS \citep{witzke2021,kostogryz2022}, Set~1
+grid.
+
+The second family is MPS-ATLAS \citep{witzke2021,kostogryz2022}, Set~1
 and Set~2, each with 16\,974 models for $3500\le\teff\le7500$\,K,
 $3.5\le\log g\le5.0$, and 46 values of [M/H] from $-2$ to $+1$. These are
 plane-parallel, with 24 $\mu$ points and opacity distribution function (ODF)
@@ -391,14 +425,14 @@ curves as energy counters, but they are the missions' photon-counting
 responses \citep{vanderspek2018,irachandbook}.
 
 Getting this convention right matters more than any fitting choice. For a
-photon-counting detector there is a correct answer, and using an energy
+photon-counting detector there is a correct answer, and thus using an energy
 response instead is an error, not an uncertainty. For our PHOENIX test stars of
 Sect.~\ref{sec:lc} it changes the light curves of the model profiles by
 44--69\ppm{} in TESS, 69--118\ppm{} in Kepler, and 122--258\ppm{} in NIRSpec
-PRISM, and by 1--22\ppm{} in WFC3 G141 and 2MASS $J$.
-Curves for PLATO, Ariel, and Pandora were not publicly available in these
-services. For these, or any other response, the coefficient spectra
-(Sect.~\ref{sec:spectra}) give coefficients directly.
+PRISM, and by 1--22\ppm{} in WFC3 G141 and 2MASS $J$. Curves for PLATO, Ariel,
+and Pandora were not publicly available in these services. For these, or any
+other response, the coefficient spectra (Sect.~\ref{sec:spectra}) give
+coefficients directly.
 
 %======================================================================
 \section{Method}\label{sec:method}
@@ -419,13 +453,15 @@ photon-integrated profile over the whole spectrum, so that they integrate
 exactly. Our $\mu_{\rm cri}$ (M1) agree with those of
 \citet{claretsouthworth2023} to $\sim10^{-3}$ for the 13 dwarfs we compared
 in Kepler, TESS, and CHEOPS, and with those of \citet{claret2025} in the JWST
-passbands to a median of 0.0012 (Appendix~\ref{app:validation}). A
-per-passband edge implies a slightly chromatic stellar radius. Across the JWST
-passbands $r_{\rm c}$ varies by a median of $1.2\times10^{-4}$ (90th
-percentile $3.9\times10^{-4}$, maximum $1.6\times10^{-3}$), which corresponds
-to 2.3\ppm{} (7.8 and 33\ppm) in the depth of a 1\% transit; between NRS1 and NRS2 it varies by a median of $3.7\times10^{-5}$ (0.7\ppm). For
-transmission spectroscopy we therefore recommend the coefficient spectra,
-which share one edge.
+passbands to a median of 0.0012 (Appendix~\ref{app:validation}).
+
+A per-passband edge does, however, imply a slightly chromatic stellar radius.
+Across the JWST passbands $r_{\rm c}$ varies by a median of $1.2\times10^{-4}$
+(90th percentile $3.9\times10^{-4}$, maximum $1.6\times10^{-3}$), which
+corresponds to 2.3\ppm{} (7.8 and 33\ppm) in the depth of a 1\% transit.
+Between NRS1 and NRS2 it varies by a median of $3.7\times10^{-5}$ (0.7\ppm).
+For transmission spectroscopy we thus recommend the coefficient spectra, which
+share one edge.
 
 \subsection{Fitting}\label{sec:fitting}
 The laws were fitted to $I(\mu)/I(1)$, with $I(1)=1$ fixed, by least squares
@@ -435,18 +471,18 @@ $\int(\Delta I)^2\,{\rm d}r$ is evaluated by 12-point Gauss--Legendre
 quadrature on every interval between nodes, which is converged (the fits are
 unchanged from 6 to 48 points). Even 30\,000 points uniform in $r$
 under-resolve the steep limb of spherical models. Because the monotone cubic
-slopes depend on the data, this fit is not strictly a linear map of the nodes;
-the departure is $\sim10^{-6}$ in the coefficients. Fixing $I(1)=1$ is an
-interpolation constraint at the disc centre, which carries negligible weight
-under $r$-weighting; the flux normalisation is therefore not imposed, and its
-error is tabulated.
+slopes depend on the data, this fit is not strictly a linear map of the nodes,
+but the departure is merely $\sim10^{-6}$ in the coefficients. Fixing $I(1)=1$
+is an interpolation constraint at the disc centre, which carries negligible
+weight under $r$-weighting. The flux normalisation is thus not imposed, and its
+error is tabulated instead.
 
 This is the weighted-$r$ fit of \citet{morello2020}. It descends from the
 quasi-spherical fits of \citet{claret2012}, and \citet{morello2017} showed that
 sampling in $r$ rather than $\mu$ brings model coefficients closer to measured
-ones. Claret's tables weight points uniformly in $\mu$:
-\citet{claretsouthworth2023}, for example, resample to 900 equally spaced
-$\mu$ points. Uniform weighting in $\mu$ gives the region $\mu<0.1$ ten per
+ones. Claret's tables, in contrast, weight points uniformly in $\mu$
+(\citealt{claretsouthworth2023}, for example, resample to 900 equally spaced
+$\mu$ points). Uniform weighting in $\mu$ gives the region $\mu<0.1$ ten per
 cent of the weight, ten times its share of the projected area, whereas a
 transit samples the disc by area.
 
@@ -456,18 +492,20 @@ $\mu$ reduces the median error by factors of 3--15 for PHOENIX and 1.9--6 for
 MPS-ATLAS. The largest factors are for hybrid4, whose poles were chosen for
 the $r$-weighted fit (Sect.~\ref{sec:laws}); without it the ranges are 3--9
 and 1.9--3.5. Against equal weights on the native nodes the factor is up to
-28 (PHOENIX) and 32 (MPS-ATLAS), again for hybrid4.
-The metric itself samples the disc by area, so the gain is partly by
-construction. The cost is at the extreme limb. Under $r$-weighting the region
-$\mu<0.04$ ($r>0.9992$) carries 0.08\% of the weight. The $r$-weighted hybrid5
-fits therefore miss the steepest limb points of the PHOENIX profiles by a
-median of 0.11 in $I/I(1)$, against 0.07 for fits uniform in $\mu$
-(Fig.~\ref{fig:profiles}). Their uniform-$\mu$ residual $\sigma_\mu$ is
-1.2 times larger (1.6 times for the four-term law). The $r$-weighted
-coefficients are optimised for transits. For uses that depend on the limb
-intensities themselves (eclipsing binaries, interferometry, microlensing), we
-also tabulate fits uniform in $\mu$. Weighting uniformly in area is as good as
-or slightly worse than weighting in $r$ for every law except the quadratic.
+28 (PHOENIX) and 32 (MPS-ATLAS), again for hybrid4. Weighting uniformly in
+area is as good as or slightly worse than weighting in $r$ for every law except
+the quadratic. We caution that the metric itself samples the disc by area, so
+the gain is partly by construction.
+
+There is no ``free lunch'', however, and the cost is paid at the extreme limb.
+Under $r$-weighting the region $\mu<0.04$ ($r>0.9992$) carries 0.08\% of the
+weight. Accordingly, the $r$-weighted hybrid5 fits miss the steepest limb
+points of the PHOENIX profiles by a median of 0.11 in $I/I(1)$, against 0.07
+for fits uniform in $\mu$ (Fig.~\ref{fig:profiles}), and their uniform-$\mu$
+residual $\sigma_\mu$ is 1.2 times larger (1.6 times for the four-term law).
+In other words, the $r$-weighted coefficients are optimised for transits. For
+uses that depend on the limb intensities themselves (eclipsing binaries,
+interferometry, microlensing), we thus also tabulate fits uniform in $\mu$.
 
 \begin{table*}
 \caption{Light-curve error (ppm) of profile fits by weighting, median / worst,
@@ -501,42 +539,46 @@ NIRSpec G395H.
 
 Constraints differ by law. For hybrid4 the fits are restricted to its
 curvature simplex, for hybrid5 to the simplex, and for hybrid2 to its exact
-triangle. The quadratic and
-four-term fits are restricted to their exact positive--monotonic regions,
-imposed on a grid of 2001 values of the law's variable. Over the PHOENIX grid
-the constraints bind in 0.5\% (hybrid5), 0.2\% (hybrid4), and 0.06\%
-(hybrid2) of the $r$-weighted fits, and never for MPS-ATLAS. For the four-term
-law they bind more often: in 6.1\% of PHOENIX and 1.1--1.4\% of MPS-ATLAS fits.
-In the uniform-$\mu$ fits, which weight the limb more, they bind more often on
-PHOENIX: 10\% for hybrid5, 19\% for hybrid4, 13\% for the quadratic law, and
-6.0\% for the four-term law. For hybrid4 the binding constraint is almost
-always the curvature condition IV, mostly at 3--5\,$\mu$m
-(Sect.~\ref{sec:laws}). Its poles were chosen for the $r$-weighted fit, and
-its uniform-$\mu$ fits are also less accurate (Table~\ref{tab:weighting}); for
-limb-sensitive uses hybrid5 or the four-term law is the better choice. A binding constraint breaks the exact summation of
-coefficient spectra, which is one reason we use unconstrained fits there.
-Published four-term tables are unconstrained. In the bound PHOENIX rows an
-unconstrained four-term fit would have a median light-curve error of 1.8\ppm{}
-instead of 4.6\ppm, but it would describe a profile that brightens somewhere
-on the disc.
+triangle. The quadratic and four-term fits are restricted to their exact
+positive--monotonic regions, imposed on a grid of 2001 values of the law's
+variable. Over the PHOENIX grid the constraints bind in 0.5\% (hybrid5),
+0.2\% (hybrid4), and 0.06\% (hybrid2) of the $r$-weighted fits, and never for
+MPS-ATLAS. For the four-term law they bind more often, in 6.1\% of PHOENIX
+and 1.1--1.4\% of MPS-ATLAS fits.
+
+In the uniform-$\mu$ fits, which weight the limb more, the constraints bind
+more often on PHOENIX: 10\% for hybrid5, 19\% for hybrid4, 13\% for the
+quadratic law, and 6.0\% for the four-term law. For hybrid4 the binding
+constraint is almost always the curvature condition IV, mostly at
+3--5\,$\mu$m (Sect.~\ref{sec:laws}). Its poles were chosen for the
+$r$-weighted fit, and its uniform-$\mu$ fits are also less accurate
+(Table~\ref{tab:weighting}). For limb-sensitive uses, hybrid5 or the four-term
+law is thus the better choice.
+
+A binding constraint breaks the exact summation of coefficient spectra, which
+is one reason we use unconstrained fits there. Published four-term tables are
+unconstrained too. In the bound PHOENIX rows an unconstrained four-term fit
+would have a median light-curve error of 1.8\ppm{} instead of 4.6\ppm, but it
+would describe a profile that brightens somewhere on the disc.
 
 Power-2, $I/I(1)=1-c\,(1-\mu^\alpha)$, was fitted without constraints by the
-Levenberg--Marquardt method
-(start $c=0.7$, $\alpha=0.6$; tolerances $10^{-14}$), as in published tables.
-Its fits are unphysical ($c>1$, a negative limb intensity) in 22\% of PHOENIX
-and 3.5--3.8\% of MPS-ATLAS rows (29\% of the uniform-$\mu$ PHOENIX fits). The
-unphysical rows are concentrated in cool stars: on PHOENIX they are 74\% of
-the rows at 2300--3000\,K, 69\% at 3000--3500\,K, 30\% at 3500--4000\,K, and
-1\% above. Among them $c$ has a median of 1.18 and exceeds 2 in 3\%, reaching
-76 as $\alpha\to0$. Refitted within $0\le c\le1$, all of these rows end at
-$c=1$, and their median light-curve error rises from 4.0 to 17\ppm. We
-tabulate the unconstrained fits, as published tables do, and flag the
-unphysical ones; codes that assume $0<c\le1$ should not use them. Imposing flux
-conservation \citep{claretbloemen2011} changes the hybrid4 and hybrid5 weights
-by less than $10^{-4}$ and the four-term coefficients by a median of 0.003,
-and the light-curve error by less than 0.2\ppm{} for these laws (and by 1--3\ppm{}
-for the two-parameter laws), so it was not adopted; the flux error is
-tabulated.
+Levenberg--Marquardt method (start $c=0.7$, $\alpha=0.6$, tolerances
+$10^{-14}$), as in published tables. Its fits are unphysical ($c>1$, a negative
+limb intensity) in 22\% of PHOENIX and 3.5--3.8\% of MPS-ATLAS rows (29\% of
+the uniform-$\mu$ PHOENIX fits). The unphysical rows are concentrated in cool
+stars: on PHOENIX they are 74\% of the rows at 2300--3000\,K, 69\% at
+3000--3500\,K, 30\% at 3500--4000\,K, and 1\% above. Amongst them $c$ has a
+median of 1.18 and exceeds 2 in 3\%, reaching 76 as $\alpha\to0$.
+
+Refitted within $0\le c\le1$, all of these rows end at $c=1$, and their median
+light-curve error rises from 4.0 to 17\ppm. We tabulate the unconstrained
+fits, as published tables do, and flag the unphysical ones. Codes that assume
+$0<c\le1$ should not use them. Finally, imposing flux conservation
+\citep{claretbloemen2011} changes the hybrid4 and hybrid5 weights by less than
+$10^{-4}$ and the four-term coefficients by a median of 0.003, and the
+light-curve error by less than 0.2\ppm{} for these laws (and by 1--3\ppm{} for
+the two-parameter laws). It was thus not adopted, and the flux error is
+tabulated instead.
 
 \subsection{Light-curve error}\label{sec:lcerr}
 Besides the weighted rms residual $\sigma$ (Claret's merit function, here in
@@ -550,8 +592,11 @@ profile. Other smooth interpolants in $\mu$ (Akima, cubic spline) change the
 model light curves by at most 1.4\ppm{} (PHOENIX) and 0.3\ppm{} (MPS-ATLAS),
 and the median hybrid5 error by at most 0.2\ppm. An interpolant linear in
 $\mu$ changes them by a median of 2.5\ppm. Sub-ppm differences between laws on
-MPS-ATLAS are therefore below this ambiguity. The light curves are computed by
-Gauss--Legendre quadrature with endpoint substitutions. This quadrature agrees
+MPS-ATLAS are thus below this ambiguity, and we caution against reading
+meaning into them.
+
+The light curves are computed by Gauss--Legendre quadrature with endpoint
+substitutions. This quadrature agrees
 with the closed-form hybrid light curves of \citet{kipping2026} to $2\times10^{-8}\ppm$
 (Appendix~\ref{app:validation}), and the model light curves use the same
 quadrature. Doubling its nodes changes the model light curves by at most
@@ -578,42 +623,43 @@ Table~\ref{tab:quality} gives statistics over all models and passbands. These
 statistics weight models by the density of each grid (46 metallicities for
 MPS-ATLAS), not by astrophysical relevance.
 
-The comparison must be made at equal parameter count. Among four-parameter
-laws, hybrid4 is better than the four-term law on PHOENIX (median 2.1 against
-3.4\ppm, 99th percentile 6.6 against 12\ppm) and slightly worse on MPS-ATLAS
-(1.5 against 1.1\ppm). The five-parameter hybrid5 is the
-most accurate law on both grids. On PHOENIX it beats the four-term law by a median of 2\ppm{}, and
-this advantage comes from the extreme limb: fitted only to $\mu\ge0.02$, the
-four-term law matches hybrid5 on the method study (median 1.3 against
-1.2\ppm). On MPS-ATLAS hybrid5 beats
-the four-term law by only 0.25\ppm{} in the grid median, within the
-interpolant ambiguity of Sect.~\ref{sec:lcerr}, and below 4600\,K the
-four-term law is the better of the two (Fig.~\ref{fig:quality}). Among
-two-parameter laws, power-2 is the most accurate, although most of its PHOENIX
-fits for M dwarfs are unphysical (Sect.~\ref{sec:fitting}). The hybrid2 law
-matches the quadratic law in median and improves on it in the tails.
+A fair comparison must be made at equal parameter count. Amongst
+four-parameter laws, hybrid4 is better than the four-term law on PHOENIX
+(median 2.1 against 3.4\ppm, 99th percentile 6.6 against 12\ppm) and slightly
+worse on MPS-ATLAS (1.5 against 1.1\ppm). The five-parameter hybrid5 is the
+most accurate law on both grids. On PHOENIX it beats the four-term law by a
+median of 2\ppm{}, and this advantage comes from the extreme limb. Indeed,
+fitted only to $\mu\ge0.02$, the four-term law matches hybrid5 on the method
+study (median 1.3 against 1.2\ppm).
 
-Even polynomials in $\mu^2$ with the same numbers of parameters and no
-poles, $1-\sum_{k\le n}w_k(1-\mu^{2k})$, have median light-curve errors of
-193, 44, and 24\ppm{} for $n=2$, 4, and 5 on the PHOENIX part of the method
-study, against 41, 2.1, and 1.2\ppm{} for the hybrid laws; the poles reduce
-the error by factors of 4.7--21 on PHOENIX and 4.5--30 on MPS-ATLAS.
+On MPS-ATLAS, hybrid5 beats the four-term law by only 0.25\ppm{} in the grid
+median, within the interpolant ambiguity of Sect.~\ref{sec:lcerr}, and below
+4600\,K the four-term law is the better of the two (Fig.~\ref{fig:quality}).
+Amongst two-parameter laws, power-2 is the most accurate, although most of its
+PHOENIX fits for M dwarfs are unphysical (Sect.~\ref{sec:fitting}). The
+hybrid2 law matches the quadratic law in median and improves on it in the
+tails.
 
-The hybrid2 pole and the hybrid4 ladder were tuned on models that are also
-evaluated here; Appendix~\ref{app:laws} tests both out of sample. The poles
-of hybrid5 lie on the analytic ladder and were not tuned.
+It is instructive to ask what the poles buy. Even polynomials in $\mu^2$ with
+the same numbers of parameters and no poles,
+$1-\sum_{k\le n}w_k(1-\mu^{2k})$, have median light-curve errors of 193, 44,
+and 24\ppm{} for $n=2$, 4, and 5 on the PHOENIX part of the method study,
+against 41, 2.1, and 1.2\ppm{} for the hybrid laws. In other words, the poles
+reduce the error by factors of 4.7--21 on PHOENIX and 4.5--30 on MPS-ATLAS. We
+caution that the hybrid2 pole and the hybrid4 ladder were tuned on models
+that are also evaluated here, and Appendix~\ref{app:laws} thus tests both out
+of sample. The poles of hybrid5 lie on the analytic ladder and were not tuned.
 
 Every hybrid row satisfies conditions I--II by construction, and every
-hybrid4 row also III--IV. The worst hybrid5 rows
-(57 of the 67\,280 PHOENIX $r$-weighted rows exceed 15\ppm) are
-metal-poor models at 2300--2500\,K in blue passbands. There the PHOENIX
-profile itself brightens towards the limb, by about 0.08 in $I/I(1)$ between
-$\mu\approx0.11$ and 0.016, and the monotonicity constraint binds. The
-brightening survives with the M2 edge and with the edge moved one or two
-nodes inward, so it is a feature of the model intensities, not of where the
-edge falls; we did not try to decide whether it is physical. These rows are
-flagged, and the light curve of a monotonic law misrepresents them by up to
-50\ppm.
+hybrid4 row also III--IV. The worst hybrid5 rows (57 of the 67\,280 PHOENIX
+$r$-weighted rows exceed 15\ppm) are metal-poor models at 2300--2500\,K in
+blue passbands. There the PHOENIX profile itself brightens towards the limb,
+by about 0.08 in $I/I(1)$ between $\mu\approx0.11$ and 0.016, and the
+monotonicity constraint binds. The brightening survives with the M2 edge and
+with the edge moved one or two nodes inward, so it is a feature of the model
+intensities, not of where the edge falls. Whether it is physical is a question
+we leave open. These rows are flagged, and the light curve of a monotonic law
+misrepresents them by up to 50\ppm.
 
 \begin{table}
 \caption{Light-curve error (ppm) of the tabulated fits: median / 99th
@@ -648,7 +694,10 @@ $\log g=4.5$, [M/H]$\,=0$, TESS; right: 3000\,K, $\log g=5.0$, [M/H]$\,=0$,
 NIRSpec G395H), with the $r$-weighted fits of all six laws (top; inset: the
 limb). Circles are the model nodes and the thick grey curve is their monotone
 cubic interpolant, the profile that is fitted. Bottom: residuals of the fits,
-on a symmetric logarithmic scale that is linear within $\pm10^{-3}$.}
+on a symmetric logarithmic scale that is linear within $\pm10^{-3}$. One can
+see that hybrid2 and the quadratic law err at the $10^{-3}$--$10^{-2}$ level
+over the whole disc, whereas the residuals of hybrid5, hybrid4, and the
+four-term law are largest within $\mu\lesssim0.2$.}
 \label{fig:profiles}
 \end{figure*}
 
@@ -658,13 +707,16 @@ on a symmetric logarithmic scale that is linear within $\pm10^{-3}$.}
 \caption{Light-curve error of the tabulated fits against $\teff$ for PHOENIX
 (top) and MPS-ATLAS Set~2 (bottom): median over passbands, gravities, and
 metallicities at each grid temperature (lines), and 16th--84th percentiles for
-the hybrid laws (shading).}
+the hybrid laws (shading). The medians of hybrid5, hybrid4, and the four-term
+law stay at 1--5\ppm{} across the whole grid, an order of magnitude below
+those of hybrid2 and the quadratic law, and on MPS-ATLAS the four-term law
+edges ahead of hybrid5 below 4600\,K.}
 \label{fig:quality}
 \end{figure}
 
 Figure~\ref{fig:coef} (Appendix~\ref{app:weights}) shows the hybrid5
-weights against $\teff$; a transit constrains only one or two combinations of
-them (Sect.~\ref{sec:budget}), so the individual weights carry little
+weights against $\teff$. A transit constrains only one or two combinations of
+them (Sect.~\ref{sec:budget}), and thus the individual weights carry little
 physical meaning.
 
 We tested interpolation by leaving out a model and interpolating linearly
@@ -675,61 +727,70 @@ $\log g$, and 13\ppm{} in [M/H] (1\,dex gaps). Leaving out two models
 the 90th percentile as the power 1.2. Extrapolated to the native 100\,K
 spacing, the error in $\teff$ is about 1.3\ppm{} in the median and 12\ppm{} at
 the 90th percentile, comparable to the law errors of hybrid5 and the four-term
-law; in $\log g$ and [M/H], whose native PHOENIX step is 0.5\,dex, the same
-scaling gives about 4--5\ppm{} in the median. On MPS-ATLAS, whose metallicity
-step is 0.05\,dex in the range tested, interpolation across a doubled gap
-costs 0.3\ppm{} (90th percentile 1.8\ppm). For the linear laws, interpolating the
-band-integrated profiles and refitting gives the same coefficients wherever no
-constraint binds, because the fit is a linear map of the profile. Our code
-offers this refit, and it helps only power-2 (median 16.5 to 14.3\ppm{}
-across 200\,K). The coefficients of PHOENIX and of the two MPS-ATLAS sets for
-the same star differ by a median of 87\ppm{} (90th percentile
-279\ppm) in light-curve terms, for $p=0.1$ over the 1020 parameter
-combinations the three grids share. On the method study, PHOENIX and
-MPS-ATLAS Set~2 differ by 172\ppm{}; that figure is the worst case over
-$p\le0.15$, and the errors grow with $p$. This model systematic, which we
-tabulate, dominates every fitting choice.
+law. In $\log g$ and [M/H], whose native PHOENIX step is 0.5\,dex, the same
+scaling gives about 4--5\ppm{} in the median.
+
+On MPS-ATLAS, whose metallicity step is 0.05\,dex in the range tested,
+interpolation across a doubled gap costs 0.3\ppm{} (90th percentile
+1.8\ppm). For the linear laws, interpolating the band-integrated profiles and
+refitting gives the same coefficients wherever no constraint binds, because
+the fit is a linear map of the profile. Our code offers this refit, and it
+helps only power-2 (median 16.5 to 14.3\ppm{} across 200\,K).
+
+All of these numbers, however, are dwarfed by the choice of model grid. The
+coefficients of PHOENIX and of the two MPS-ATLAS sets for the same star differ
+by a median of 87\ppm{} (90th percentile 279\ppm) in light-curve terms, for
+$p=0.1$ over the 1020 parameter combinations the three grids share. On the
+method study, PHOENIX and MPS-ATLAS Set~2 differ by 172\ppm{}, the worst case
+over $p\le0.15$, and the errors grow with $p$. This model systematic, which we
+tabulate, thus dominates every fitting choice.
 
 %======================================================================
 \section{Transit light curves}\label{sec:lc}
 %======================================================================
-Here we compare the transit light curves that the tabulated coefficients
-produce with the light curve of the model profile itself. We chose five
-PHOENIX dwarfs at solar metallicity: a late, a mid, and an early M dwarf
-(2800, 3300, and 3800\,K, $\log g=5.0$), a K dwarf (4600\,K), and a solar
-analogue (5800\,K, both $\log g=4.5$). They are representative of current
-targets, and four of the five are M or K dwarfs, where spherical models matter
-most. We used three passbands typical of current work: TESS, HST WFC3 G141,
-and JWST NIRSpec PRISM. The planet has radius $p=0.1$ on a central transit
-($b=0$). For every law the largest error arises at ingress and egress, where
-the planet crosses the limb. The worst error changes by a median factor of
-1.09, and at most 2.1, for $0\le b\le0.85$.
+Thus far, we have scored the laws by statistics over the grid. Let us now
+look at individual light curves, comparing the transit light curves that the
+tabulated coefficients produce with the light curve of the model profile
+itself. We chose five PHOENIX dwarfs at solar metallicity: a late, a mid, and
+an early M dwarf (2800, 3300, and 3800\,K, $\log g=5.0$), a K dwarf (4600\,K),
+and a solar analogue (5800\,K, both $\log g=4.5$). They are representative of
+current targets, and four of the five are M or K dwarfs, where spherical models
+matter most.
+
+We used three passbands typical of current work: TESS, HST WFC3 G141, and JWST
+NIRSpec PRISM. The planet has radius $p=0.1$ on a central transit ($b=0$). For
+every law the largest error arises at ingress and egress, where the planet
+crosses the limb. The worst error changes by a median factor of 1.09, and at
+most 2.1, for $0\le b\le0.85$.
 
 Figure~\ref{fig:lc} shows the residuals and Table~\ref{tab:lc} the largest
 deviations. The hybrid5 law reproduces every light curve to 0.4--2.2\ppm, and
 the four-term law to 0.2--5.4\ppm. The hybrid5 law is the better of the two in
-11 of the 15 cases; the four-term law wins in TESS for the mid and early M
-dwarfs, the K dwarf, and the solar analogue. The hybrid4 law (1.3--3.4\ppm)
-is better than the four-term law in 9 of the 15 cases, and better than hybrid5
-in TESS for the K dwarf and the solar analogue. Of the two-parameter laws,
-power-2 (0.9--15\ppm) is much more accurate than the quadratic law
-(25--113\ppm) and hybrid2 (28--97\ppm), but its M-dwarf fits are mostly
-unphysical (marked in Table~\ref{tab:lc}). The hybrid2 law beats the
-quadratic law for the M dwarfs but is worse for the K dwarf and the solar
-analogue in TESS. These 15 cases are examples; Table~\ref{tab:quality} gives
-the grid-wide statistics.
+11 of the 15 cases, whereas the four-term law wins in TESS for the mid and
+early M dwarfs, the K dwarf, and the solar analogue. The hybrid4 law
+(1.3--3.4\ppm) is better than the four-term law in 9 of the 15 cases, and
+better than hybrid5 in TESS for the K dwarf and the solar analogue.
 
-The quadratic law fails over the whole disc, not only at the limb. If its
-profile error is kept only at $\mu<0.05$, the M-dwarf light-curve errors fall
-from 70--113\ppm{} to 8--13\ppm; refitted to $\mu\ge0.05$ alone, it still errs
-by 49--86\ppm. Two parameters cannot bend at the limb without being pulled away
-from the profile over the rest of the disc. The errors grow with planet size
-roughly as $p^{0.9}$--$p^{1.4}$ (Table~\ref{tab:geom},
-Appendix~\ref{app:weights}); for $p=0.03$ the median errors of hybrid5, the
-four-term law, and power-2 are below 1\ppm. Grazing transits ($b=1-p/2$) give
-smaller errors than full ones for every law, and relative to the shallower
-depth similar or smaller errors, except for power-2 (0.04\% to 0.05\% of the
-depth).
+Of the two-parameter laws, power-2 (0.9--15\ppm) is much more accurate than
+the quadratic law (25--113\ppm) and hybrid2 (28--97\ppm), but its M-dwarf fits
+are mostly unphysical (marked in Table~\ref{tab:lc}). The hybrid2 law beats
+the quadratic law for the M dwarfs but is worse for the K dwarf and the solar
+analogue in TESS. Of course, these 15 cases are merely examples, and
+Table~\ref{tab:quality} gives the grid-wide statistics.
+
+One might assume that the quadratic law fails only at the limb. In fact, it
+fails over the whole disc. If its profile error is kept only at $\mu<0.05$,
+the M-dwarf light-curve errors fall from 70--113\ppm{} to 8--13\ppm, yet
+refitted to $\mu\ge0.05$ alone, it still errs by 49--86\ppm. In other words,
+two parameters cannot bend at the limb without being pulled away from the
+profile over the rest of the disc.
+
+The errors grow with planet size roughly as $p^{0.9}$--$p^{1.4}$
+(Table~\ref{tab:geom}, Appendix~\ref{app:weights}), and for $p=0.03$ the
+median errors of hybrid5, the four-term law, and power-2 are below 1\ppm.
+Grazing transits ($b=1-p/2$) give smaller errors than full ones for every law,
+and relative to the shallower depth similar or smaller errors, except for
+power-2 (0.04\% to 0.05\% of the depth).
 
 \begin{table*}
 \caption{Largest light-curve error (ppm) of each law, with its tabulated
@@ -770,46 +831,55 @@ $^\dagger$Unphysical power-2 coefficients ($c=1.01$--1.48).}
 central transit of a planet with $p=0.1$, for the mid M dwarf and the solar
 analogue of Table~\ref{tab:lc}, on a symmetric logarithmic scale that is
 linear within $\pm1\ppm$. Vertical lines mark the contact points. The largest
-deviations of hybrid5 and of the quadratic law are given above each panel.}
+deviations of hybrid5 and of the quadratic law are given above each panel. The
+residuals of hybrid2 and the quadratic law peak at up to ${\sim}100\ppm$
+around the second and third contacts, where the planet crosses the limb, whilst hybrid5
+stays within about 2\ppm{} throughout.}
 \label{fig:lc}
 \end{figure*}
 
-An observer measures transit parameters, not a light-curve residual. We
-therefore fitted the noiseless model light curves of the cases of
+Of course, an observer measures transit parameters, not a light-curve
+residual. We thus fitted the noiseless model light curves of the cases of
 Table~\ref{tab:lc}, now at $b=0.3$, for $p$, $b$, and the chord velocity $v$
 (the speed of the planet across the disc, which sets the duration), with the
 mid-transit time and baseline fixed, 600 points per transit, and unweighted
-least squares. Each law was fitted three times (Table~\ref{tab:bias}): with its
-coefficients fixed at the tabulated values; free within its region
-(Table~\ref{tab:bias}); and free but with a Gaussian prior of
-width 0.05 on each coefficient, centred on the tabulated values. The
-constraints never bind in the free hybrid fits. With fixed coefficients,
-hybrid5, hybrid4, and the four-term law bias the depth $p^2=10^4\ppm$ by at
-most 0.3, 0.6, and 1.1\ppm, $b$ by less than $10^{-3}$, and $v$ by less
-than $2\times10^{-4}$ in relative terms. For the quadratic law the depth bias
-reaches 97\ppm{} and the bias in $b$ 0.05, which matters for stellar densities;
-for hybrid2 it reaches 60\ppm, and for power-2 9\ppm. Freeing the coefficients
-reduces the residuals but not the bias, as \citet{howarth2011} and
-\citet{espinoza2016} found for two-parameter laws. A free quadratic law fits
-the M-dwarf light curves to a 5\ppm{} rms, yet biases their depths by up to
-113\ppm, because the depth trades against the limb darkening. The free hybrid4
-and hybrid5 laws trade in the same way, by up to 12 and 7\ppm; the free
-four-term law stays within 2.2\ppm; ranked by the median, hybrid4 is the
-least biased. A prior of 0.05 recovers most of the fixed-coefficient accuracy
-for hybrid5 and hybrid4 (medians 0.34 and 0.33\ppm), but not for the
-two-parameter laws. A width per coefficient depends on the basis: on the
-monomial-pole weights of hybrid4 (Appendix~\ref{app:laws}) the same width
-gives a median of 0.52\ppm, and for the four-term law, whose coefficients are
-of order unity and strongly degenerate, it is a different constraint again.
-The Prior column therefore compares laws only roughly. The bias
-differs between passbands, and this difference is what enters a transmission
-spectrum: across the three passbands of one star it is at most 0.5\ppm{} for
-hybrid5 with fixed coefficients and 53\ppm{} for the quadratic law. On the
-MPS-ATLAS profiles of the early M dwarf, K dwarf, and solar analogue (nine cases)
-the pattern is the same,
-with the four-term law slightly better than hybrid5 (median fixed bias
-0.08\ppm{} for both; free 0.5 against 1.3\ppm) and hybrid4 (0.15 and
-1.7\ppm).
+least squares. Each law was fitted three times (Table~\ref{tab:bias}): 1) with
+its coefficients fixed at the tabulated values, 2) free within its region,
+and, 3) free but with a Gaussian prior of width 0.05 on each coefficient,
+centred on the tabulated values. The constraints never bind in the free hybrid
+fits.
+
+Consider 1) first. With fixed coefficients, hybrid5, hybrid4, and the
+four-term law bias the depth $p^2=10^4\ppm$ by at most 0.3, 0.6, and 1.1\ppm,
+$b$ by less than $10^{-3}$, and $v$ by less than $2\times10^{-4}$ in relative
+terms. For the quadratic law the depth bias reaches 97\ppm{} and the bias in
+$b$ 0.05, which matters for stellar densities. For hybrid2 it reaches 60\ppm,
+and for power-2 9\ppm.
+
+One might hope that freeing the coefficients, case 2), would remove these
+biases. It does not: it reduces the residuals but not the bias, as
+\citet{howarth2011} and \citet{espinoza2016} found for two-parameter laws. A
+free quadratic law fits the M-dwarf light curves to a 5\ppm{} rms, yet biases
+their depths by up to 113\ppm, because the depth trades against the limb
+darkening. The free hybrid4 and hybrid5 laws trade in the same way, by up to
+12 and 7\ppm, whereas the free four-term law stays within 2.2\ppm. Ranked by
+the median, though, hybrid4 is the least biased.
+
+A prior of 0.05, case 3), recovers most of the fixed-coefficient accuracy for
+hybrid5 and hybrid4 (medians 0.34 and 0.33\ppm), but not for the
+two-parameter laws. We caution that a width per coefficient depends on the
+basis. On the monomial-pole weights of hybrid4 (Appendix~\ref{app:laws}) the
+same width gives a median of 0.52\ppm, and for the four-term law, whose
+coefficients are of order unity and strongly degenerate, it is a different
+constraint again. Accordingly, the Prior column compares laws only roughly.
+
+The bias differs between passbands, and it is this difference that enters a
+transmission spectrum. Across the three passbands of one star it is at most
+0.5\ppm{} for hybrid5 with fixed coefficients, against 53\ppm{} for the
+quadratic law. On the MPS-ATLAS profiles of the early M dwarf, K dwarf, and
+solar analogue (nine cases) the pattern is the same, with the four-term law
+slightly better than hybrid5 (median fixed bias 0.08\ppm{} for both, free 0.5
+against 1.3\ppm) and hybrid4 (0.15 and 1.7\ppm).
 
 \begin{table}
 \caption{Bias in the transit depth $|\Delta(p^2)|$ (ppm of a $10^4\ppm$ depth)
@@ -843,31 +913,35 @@ hybrid4, its curvature-basis weights).}
 %======================================================================
 \section{Comparison with observations}\label{sec:obs}
 %======================================================================
-The comparisons in this section test the model atmospheres more than the laws:
-a law fitted to a model profile inherits that model's offsets from
+The comparisons in this section test the model atmospheres more than the laws,
+since a law fitted to a model profile inherits that model's offsets from
 observation.
 
 \subsection{The Sun}
 \citet{neckel1994} give the solar continuum centre-to-limb variation at 30
 wavelengths (303--1099\,nm, their Table~I) as fifth-order polynomials in $\mu$.
 These smooth representations extrapolate at the extreme limb, so fitting them
-tests how flexibly a law follows a smooth profile, not a steep limb. Fitted directly to these polynomials, hybrid5, hybrid4, and
-the four-term law reproduce their light curves to a median of 3--5\ppm{}
-(power-2 6--24, quadratic 21--46\ppm). For the models we evaluated 1-nm top-hat
-bands at the same wavelengths and interpolated in $\teff$ to 5772\,K: PHOENIX
-between 5700 and 5800\,K at $\log g=4.5$, MPS-ATLAS at $\log g=4.4$.
-Closest to the observed Sun are MPS-ATLAS Set~1 in the optical (median
-25\ppm) and, in the near-infrared, the MURaM profiles with a small-scale dynamo
-themselves (23\ppm; field-free MURaM gives 72 and 33\ppm{} in the optical and
-near-infrared). MPS-ATLAS Set~2 gives
+tests how flexibly a law follows a smooth profile, not a steep limb. Fitted
+directly to these polynomials, hybrid5, hybrid4, and the four-term law
+reproduce their light curves to a median of 3--5\ppm{} (power-2 6--24,
+quadratic 21--46\ppm).
+
+For the models we evaluated 1-nm top-hat bands at the same wavelengths and
+interpolated in $\teff$ to 5772\,K: PHOENIX between 5700 and 5800\,K at
+$\log g=4.5$, MPS-ATLAS at $\log g=4.4$. Closest to the observed Sun are
+MPS-ATLAS Set~1 in the optical (median 25\ppm) and, in the near-infrared, the
+MURaM profiles with a small-scale dynamo themselves (23\ppm). Field-free MURaM
+gives 72 and 33\ppm{} in the optical and near-infrared. MPS-ATLAS Set~2 gives
 43 and 53\ppm{} in the optical (450--700\,nm) and near-infrared
-(700--1100\,nm). Corrected as our tables are, by the ratio of the MURaM
-profiles with and without field, Set~2 gives 24 and 40\ppm{} with the
-small-scale dynamo but 136 and 55\ppm{} with 100\,G, the combination we
-recommend for FGK stars (Sect.~\ref{sec:budget}). The quiet Sun thus prefers
-a much weaker field than the Kepler hosts of Sect.~\ref{sec:kepler}.
-PHOENIX v3.0 is furthest (240 and 156\ppm, and 307\ppm{} below 450\,nm); part
-of this difference may come from the definition of the model limb.
+(700--1100\,nm).
+
+Corrected as our tables are, by the ratio of the MURaM profiles with and
+without field, Set~2 gives 24 and 40\ppm{} with the small-scale dynamo but 136
+and 55\ppm{} with 100\,G, the combination we recommend for FGK stars
+(Sect.~\ref{sec:budget}). The quiet Sun thus prefers a much weaker field than
+the Kepler hosts of Sect.~\ref{sec:kepler}. PHOENIX v3.0 is furthest (240 and
+156\ppm, and 307\ppm{} below 450\,nm), and part of this difference may come
+from the definition of the model limb.
 
 \subsection{Kepler and TESS}\label{sec:kepler}
 Figure~\ref{fig:valid} compares the predicted $h'_1=I(2/3)$ and
@@ -876,63 +950,71 @@ Kepler and 10 TESS hosts with $b<0.65$. These quantities probe the disc
 interior, where all good laws agree, so this test checks the pipeline and the
 atmospheres rather than the laws. Our four-term predictions from the MPS-ATLAS
 spectra reproduce Maxted's published offsets for these models within
-$1\sigma$, and hybrid5 gives the same offsets. MPS-ATLAS Set~2 is offset by
-$\Delta h'_1=+0.0080\pm0.0017$ ($4.9\sigma$) and
+$1\sigma$, and hybrid5 gives the same offsets.
+
+MPS-ATLAS Set~2 is offset by $\Delta h'_1=+0.0080\pm0.0017$ ($4.9\sigma$) and
 $\Delta h'_2=-0.013\pm0.003$ ($4.0\sigma$) in Kepler. Adding the MURaM 100\,G
 correction of \citet{kostogryz2026} reduces this to $-0.0023\pm0.0015$ and
 $-0.004\pm0.003$ ($1.5\sigma$ and $1.2\sigma$), as \citet{kostogryz2024}
 found. In TESS the uncorrected offsets are smaller and only marginally
 significant ($+0.0050\pm0.0033$ and $-0.0089\pm0.0045$), and the correction
-brings them to $-0.0039\pm0.0035$ and $-0.0002\pm0.0043$. Their field strength was inferred from these same Kepler measurements,
-so this is a consistency check, not an independent validation. A 200\,G
-correction overshoots ($\Delta h'_1=-0.013$, $8\sigma$), and the small-scale
-dynamo alone is not enough. PHOENIX starts further off. The SPAM coefficients
-\citep[quadratic coefficients fitted to a synthetic light
+brings them to $-0.0039\pm0.0035$ and $-0.0002\pm0.0043$. We stress, though,
+that their field strength was inferred from these same Kepler measurements,
+so this is a consistency check, not an independent validation.
+
+A 200\,G correction overshoots ($\Delta h'_1=-0.013$, $8\sigma$), and the
+small-scale dynamo alone is not enough. PHOENIX starts further off. The SPAM
+coefficients \citep[quadratic coefficients fitted to a synthetic light
 curve;][]{howarth2011} that we derive from PHOENIX agree with those of
 \citet{patel2022} to 0.01 when computed in the same way. This validates our
-PHOENIX intensities, not the tabulated coefficients.
+PHOENIX intensities, but not the tabulated coefficients.
 
 \subsection{JWST}
 \citet{sing2026} measured, per wavelength bin, the limb intensity
 $\ell=1-(c_1+c_2)$ of a quadratic law fitted to JWST transits of seven FGK
 hosts. For the models we computed $\ell$ in the same way: a quadratic law fitted
 uniformly in $\mu$ to the model profile at $\mu\ge0.2$, evaluated at $\mu=0$.
-They publish per-wavelength $\ell$ for six of the hosts; for WASP-12 only the
-averaged offset is given, so we used the other six. Without WASP-12 their own
-mean offsets change by less than 0.007. For each star we take the
+They publish per-wavelength $\ell$ for six of the hosts, whereas for WASP-12
+only the averaged offset is given, so we used the other six. Without WASP-12
+their own mean offsets change by less than 0.007. For each star we take the
 inverse-variance mean over wavelength bins (bin correlations ignored), and
-then the plain mean over the six stars. The MPS-ATLAS Set~2 predictions are
-too dark at the limb by $\Delta\ell=+0.043$, with a star-to-star scatter of
-0.031 and a standard error of the mean of 0.013 ($3.4\sigma$); for Set~1 we
-find $+0.041$, as \citet{sing2026} do for these six stars. The 100\,G correction, applied to the
+then the plain mean over the six stars.
+
+The MPS-ATLAS Set~2 predictions are too dark at the limb by
+$\Delta\ell=+0.043$, with a star-to-star scatter of 0.031 and a standard error
+of the mean of 0.013 ($3.4\sigma$). For Set~1 we find $+0.041$, as
+\citet{sing2026} do for these six stars. The 100\,G correction, applied to the
 profiles as in our tables, reduces the Set~2 offset to $+0.033\pm0.012$
 ($2.7\sigma$), a shift of less than one standard error. Computed instead from
-our $r$-weighted hybrid5 fits, the MPS-ATLAS offsets are 0.008 smaller, because
-$\ell$ extrapolates a quadratic fitted to $\mu\ge0.2$ and amplifies the
-residuals of the fit there.
+our $r$-weighted hybrid5 fits, the MPS-ATLAS offsets are 0.008 smaller,
+because $\ell$ extrapolates a quadratic fitted to $\mu\ge0.2$ and thus
+amplifies the residuals of the fit there.
 
 With the geometric rescaling of the limb used here (Sect.~\ref{sec:limb}),
 PHOENIX shows a similar offset ($+0.041\pm0.018$), whereas \citet{sing2026}
-found none. They place the edge at the same node, but rescale linearly,
-$\mu'=(\mu-\mu_{\rm cri})/(1-\mu_{\rm cri})$, after removing the four nodes
-nearest the edge. Applied to our models, their rescaling raises the model
-$\ell$, and so lowers $\Delta\ell$, by 0.029--0.036 for every star and reproduces their per-star offsets to a mean of
-0.002 (Table~\ref{tab:sing}). Removing the four nodes changes $\ell$ by less
-than $10^{-4}$. The PHOENIX difference between the two studies is thus
-entirely the rescaling convention. That convention moves $\ell$ by as much as
-the model--data offset itself, and it changes the light curve too: for the
-cases of Table~\ref{tab:lc}, the profiles rescaled in the two ways give light
-curves that differ by 63--151\ppm{} (median 99\ppm), and on the PHOENIX part of
-the method study by a median of 100\ppm{} (90th percentile 212\ppm). The two
-conventions differ over the whole disc, not only at the limb. The geometric
-rescaling is the projection of a sphere of radius $r_{\rm c}$, as in the
-$r$-method of \citet{espinoza2015} and \citet{claretsouthworth2023}; the linear
-one has no geometric basis away from the disc centre. The agreement of
-PHOENIX with JWST found by \citet{sing2026} therefore rests on a
-non-geometric remapping, and with the geometric one PHOENIX is offset like
-MPS-ATLAS. Coefficients from tools that use the linear convention differ from
-ours by about 100\ppm{} in light-curve terms, as much as the difference between
-model grids.
+found none. Why the difference? They place the edge at the same node, but
+rescale linearly, $\mu'=(\mu-\mu_{\rm cri})/(1-\mu_{\rm cri})$, after removing
+the four nodes nearest the edge. Applied to our models, their rescaling raises
+the model $\ell$, and so lowers $\Delta\ell$, by 0.029--0.036 for every star,
+and reproduces their per-star offsets to a mean of 0.002 (Table~\ref{tab:sing}).
+Removing the four nodes changes $\ell$ by less than $10^{-4}$. The PHOENIX
+difference between the two studies is thus entirely the rescaling convention.
+
+That convention moves $\ell$ by as much as the model--data offset itself, and
+it changes the light curve too. For the cases of Table~\ref{tab:lc}, the
+profiles rescaled in the two ways give light curves that differ by
+63--151\ppm{} (median 99\ppm), and on the PHOENIX part of the method study by
+a median of 100\ppm{} (90th percentile 212\ppm). The two conventions differ
+over the whole disc, not only at the limb.
+
+The geometric rescaling is the projection of a sphere of radius $r_{\rm c}$,
+as in the $r$-method of \citet{espinoza2015} and \citet{claretsouthworth2023},
+whereas the linear one has no geometric basis away from the disc centre.
+Accordingly, the agreement of PHOENIX with JWST found by \citet{sing2026}
+rests on a non-geometric remapping, and with the geometric one PHOENIX is
+offset like MPS-ATLAS. Coefficients from tools that use the linear convention
+differ from ours by about 100\ppm{} in light-curve terms, as much as the
+difference between model grids.
 
 \begin{figure*}
 \centering
@@ -942,9 +1024,11 @@ Kepler (circles) and TESS (squares) hosts with $b<0.65$ \citep{maxted2023},
 computed through the hybrid5 fits: mean offset and its uncertainty for each
 model and correction. Right: JWST hosts \citep{sing2026}, computed from the
 model profiles as in Sect.~\ref{sec:obs}, per star and as mean $\pm$ standard
-error; the per-star statistical errors (0.002--0.004) are mostly smaller than
+error. The per-star statistical errors (0.002--0.004) are mostly smaller than
 the symbols. Shading marks $\pm$ the star-to-star scatter of the measured
-offsets, centred on zero.}
+offsets, centred on zero. The 100\,G correction brings the Kepler and TESS
+offsets to within this scatter of zero, whereas every model remains too dark
+at the limb for the JWST hosts.}
 \label{fig:valid}
 \end{figure*}
 
@@ -961,7 +1045,7 @@ are 7--8\ppm. All of these are well below the differences between model
 grids (87\ppm), the size of the magnetic correction (34\ppm), and the offsets
 between models and observations. Two conventions, the limb rescaling and the
 photon or energy weighting of the passband, have effects of the same order as
-the model differences; they are not uncertainties but choices that must be
+the model differences. These are not uncertainties but choices that must be
 made correctly.
 
 \begin{table}
@@ -999,73 +1083,74 @@ MURaM corrections, in the optical and near-infrared.}
 With coefficients held fixed, the atmosphere dominates, and the law matters
 only where its error approaches the grid spread. That is the case for the
 quadratic law and hybrid2, whose fixed-coefficient depth biases reach
-60--100\ppm{} for M dwarfs (Table~\ref{tab:bias}). With coefficients fitted, a
-single transit constrains only one or two combinations of the weights. We
-computed the Fisher matrix of the hybrid4 and hybrid5 weights for one transit
-of a planet with $p=0.1$ or 0.15, $b=0.3$ or 0.7, $a/R_\star=10$, and a period
-of 3\,d, with $p$, $b$, $a/R_\star$, and the mid-transit time free. At JWST-like
-precision (100\ppm{} per 1-min point) one or two unit-norm combinations of the
-weights have standard deviations below 0.05; at TESS-like precision (1000\ppm{}
-per 2-min point) none or one. The best-measured combination of the hybrid5
-weights is close to $(0.70,0.60,0.00,0.02,0.35)$, the polynomial weights and
-the outer pole; for hybrid4 it is close to $(0.71,0.65,0.00,0.28)$,
-the polynomial weights and $S_4$. The others are set by the prior.
+60--100\ppm{} for M dwarfs (Table~\ref{tab:bias}).
 
-\citet{sing2026} found the quadratic law statistically preferred for most
-FGK white-light curves at JWST precision, but a statistically adequate fit is
-not necessarily an unbiased one (Sect.~\ref{sec:lc};
-\citealt{howarth2011,espinoza2016}). The tables are most useful as priors on
-the combinations the data do not constrain.
+With coefficients fitted, how much can a transit actually tell us about them?
+Not much: a single transit constrains only one or two combinations of the
+weights. We computed the Fisher matrix of the hybrid4 and hybrid5 weights for
+one transit of a planet with $p=0.1$ or 0.15, $b=0.3$ or 0.7, $a/R_\star=10$,
+and a period of 3\,d, with $p$, $b$, $a/R_\star$, and the mid-transit time
+free. At JWST-like precision (100\ppm{} per 1-min point) one or two unit-norm
+combinations of the weights have standard deviations below 0.05, and at
+TESS-like precision (1000\ppm{} per 2-min point) none or one.
 
-We recommend the following.
+The best-measured combination of the hybrid5 weights is close to
+$(0.70,0.60,0.00,0.02,0.35)$, the polynomial weights and the outer pole. For
+hybrid4 it is close to $(0.71,0.65,0.00,0.28)$, the polynomial weights and
+$S_4$. The others are set by the prior. \citet{sing2026} found the quadratic
+law statistically preferred for most FGK white-light curves at JWST precision,
+but a statistically adequate fit is not necessarily an unbiased one
+(Sect.~\ref{sec:lc}; \citealt{howarth2011,espinoza2016}). On this basis, the
+tables are most useful as priors on the combinations the data do not
+constrain.
+
+Equipped with this budget, we recommend the following.
 \begin{itemize}
 \item Law, fixed coefficients. Use hybrid5, hybrid4, or the four-term law, which are
-equivalent within the model uncertainties; for PHOENIX, the four-term law
+equivalent within the model uncertainties. For PHOENIX, the four-term law
 improves to the accuracy of hybrid5 when the fit ignores $\mu<0.02$, which our
-code offers. Of the four-parameter laws, hybrid4 also has the elementary light
-curve. Power-2 is more accurate than
-hybrid2, but most of its PHOENIX fits below 3500\,K are unphysical, and
-constrained to $c\le1$ they err by 17\ppm{} in the median.
+code offers. Of the four-parameter laws, only hybrid4 also has an elementary
+light curve. Power-2 is more accurate than hybrid2, but most of its PHOENIX
+fits below 3500\,K are unphysical, and constrained to $c\le1$ they err by
+17\ppm{} in the median.
 \item Law, free coefficients. By the largest depth bias, the four-term law is
 the least biased (2.2\ppm), then hybrid5 (7\ppm) and hybrid4 (12\ppm). These
 and, above all, the two-parameter laws (up to 113\ppm) should be fitted with
 priors from the tables. For the four- and five-parameter laws a prior of 0.05
-per coefficient removes most of the bias; since such a width depends on the
+per coefficient removes most of the bias. Since such a width depends on the
 basis, widths on $h'_1$, $h'_2$, and $I(0)$ are the portable choice. A uniform
 prior on the hybrid4 $q$ also imposes conditions III--IV and disfavours weak
 limb darkening (Sect.~\ref{sec:laws}).
-\item MIRI LRS. Limb darkening is weak at 5--12\,$\mu$m: on MPS-ATLAS the
-median errors are 0.3\ppm{} for hybrid5 and 1.7\ppm{} for power-2, so
+\item MIRI LRS. Limb darkening is weak at 5--12\,$\mu$m. On MPS-ATLAS the
+median errors are 0.3\ppm{} for hybrid5 and 1.7\ppm{} for power-2, and thus
 power-2 suffices for FGK hosts. No coefficients exist below 3500\,K, and no
 $\Delta w$ corrections exist for MIRI LRS (nor for WFC3 UVIS G280).
 \item Grid for FGK stars. MPS-ATLAS Set~2 with the MURaM 100\,G correction
 best matches the Kepler and TESS hosts, though the field strength was
-inferred from the same measurements, so the match is not independent; it is
+inferred from the same measurements, so the match is not independent. It is
 also the closest to the JWST hosts. The corrected Set~2 matches the Kepler
 hosts better than the corrected Set~1. The quiet Sun, however, prefers the
 small-scale dynamo (Sect.~\ref{sec:obs}), and we know of no criterion that
 tells which correction suits a given star. The difference between the two
-corrections (up to $\sim100\ppm$ in the optical) should therefore enter the
-prior width. The MURaM corrections cover 3200--6800\,K
-\citep{kostogryz2026}.
+corrections (up to $\sim100\ppm$ in the optical) should thus enter the prior
+width. The MURaM corrections cover 3200--6800\,K \citep{kostogryz2026}.
 \item Grid for M dwarfs ($\teff<3500$\,K). Only PHOENIX covers them, and no
 observational test validates it there. The PHOENIX profiles are furthest from
 the Sun, and the magnetic correction is negligible for M dwarfs
 \citep{kostogryz2026}. Prior widths should be at least the grid-to-grid spread
-at 3500\,K, which our code substitutes; since the weights behave differently
+at 3500\,K, which our code substitutes. Since the weights behave differently
 below 3500\,K (Fig.~\ref{fig:coef}), this is a lower limit.
 \item Priors. Draw coefficients through the interpolation code with the
 stellar-parameter uncertainties and the grid-to-grid covariance. The draws
 alone give covariances that are nearly singular along some directions
 ($\sigma\sim10^{-5}$--$10^{-4}$), far narrower than the model uncertainties of
 this section, so a floor should be imposed on every direction, not only on
-the diagonal; our code raises every eigenvalue of the covariance to at least
-the floor (e.g. $0.01^2$). Narrow priors
-centred on small infrared weights put some mass outside the region; truncating
-there shifts the effective prior mean. The
-empirical offsets of Sect.~\ref{sec:obs} are measured in $h'_1$, $h'_2$, or
-$\ell$, all linear functionals of $w$ for the linear laws, so an offset with its
-scatter is a Gaussian constraint on $w$. The code applies the $h'_1$ and $h'_2$
+the diagonal. Our code raises every eigenvalue of the covariance to at least
+the floor (e.g. $0.01^2$). Narrow priors centred on small infrared weights put
+some mass outside the region, and truncating there shifts the effective prior
+mean. The empirical offsets of Sect.~\ref{sec:obs} are measured in $h'_1$,
+$h'_2$, or $\ell$, all linear functionals of $w$ for the linear laws, so an
+offset with its scatter is a Gaussian constraint on $w$. The code applies the $h'_1$ and $h'_2$
 offsets jointly, with their correlation, and only to a prior in the same
 correction state as the offset.
 \item Conventions. Use the photon-counting response of the instrument, and the
@@ -1077,34 +1162,38 @@ effective limb darkening of a transit \citep{ballerini2012,csizmadia2013}, so
 prior widths should be widened for active stars, and the effective profile
 need not satisfy conditions III--IV of hybrid4.
 \end{itemize}
-Long integrations smooth the ingress and egress features in which the law
-errors concentrate \citep{kipping2010}, so the light-curve residuals quoted
-here are upper limits for long cadences; the parameter biases still require
-the integration to be modelled.
+Finally, long integrations smooth the ingress and egress features in which the
+law errors concentrate \citep{kipping2010}, so the light-curve residuals
+quoted here are upper limits for long cadences. The parameter biases, however,
+still require the integration to be modelled.
 
 %======================================================================
 \section{The tables}\label{sec:tables}
 %======================================================================
 The hybrid coefficients are given in nine tables at the CDS, one per grid
-and law, with nine tables of the baseline laws (Table~\ref{tab:cds}). Each record holds, for one model, passband, and fitting
-method ($r$ or $\mu$), $\mu_{\rm cri}$, the coefficients (for the hybrid laws
-also the sampling coordinates $q$ and the basis-free expanded form
+and law, with nine tables of the baseline laws (Table~\ref{tab:cds}). Each
+record holds, for one model, passband, and fitting method ($r$ or $\mu$),
+$\mu_{\rm cri}$, the coefficients (for the hybrid laws also the sampling
+coordinates $q$ and the basis-free expanded form
 $c_0+c_2\mu^2+c_4\mu^4+\sum_k d_k(\mu^2+\varepsilon_k)^{-2}$), the fit
 residuals and flux error, the light-curve error, and flags for physicality
-and an active constraint; the CDS ReadMe describes every column. The weights
-$w$ are the primary quantities; $q$ is printed to six decimals and loses
-precision where $q_1$ is small. Three further tables give the $\Delta w$
+and an active constraint. The CDS ReadMe describes every column. The weights
+$w$ are the primary quantities, whereas $q$ is printed to six decimals and
+loses precision where $q_1$ is small. Three further tables give the $\Delta w$
 corrections, the empirical offsets, and the grid-to-grid systematic, the
 largest pairwise light-curve difference between the three grids at each
 shared point.
 
-The hybrid4 weights refer to the curvature basis of Sect.~\ref{sec:laws} with
-the $\gamma=25/16$ poles (LDhybrid v1.0). Earlier versions of hybrid4 used the
-$\gamma=1$ poles, or the same poles on the monomial-pole shapes $T$ of
-Appendix~\ref{app:laws}; weights from one definition give a wrong profile in a
-code that expects another. Weights on $T$ are $wB$, and $q$ values from any
-earlier basis must be recomputed from $w$. The hybrid4 $\Delta w$ corrections
-and weight spreads also refer to the curvature basis. The companion paper \citep{kipping2026} uses the same poles,
+A word of caution on conventions. The hybrid4 weights refer to the curvature
+basis of Sect.~\ref{sec:laws} with the $\gamma=25/16$ poles (LDhybrid v1.0).
+Earlier versions of hybrid4 used the $\gamma=1$ poles, or the same poles on the
+monomial-pole shapes $T$ of Appendix~\ref{app:laws}, and weights from one
+definition give a wrong profile in a code that expects another. Weights on $T$
+are $wB$, and $q$ values from any earlier basis must be recomputed from $w$.
+The hybrid4 $\Delta w$ corrections and weight spreads also refer to the
+curvature basis.
+
+The companion paper \citep{kipping2026} uses the same poles,
 written as $\varepsilon_k=\exp[(8\pi/5)(\sqrt{k+1/2}-\sqrt2)]$, with
 monomial coefficients,
 $I=u_0+u_1\mu^2+u_2\mu^4+\sum_k u_{k+3}(\mu^2+\varepsilon_k)^{-2}$. With
@@ -1144,25 +1233,28 @@ For PHOENIX we also give, per model, the coefficients of hybrid2, hybrid4, and
 hybrid5 in each $R=3000$ bin over 0.1--5.5\,$\mu$m. They are unconstrained
 fits, uniform in $r$ on the native nodes (trapezoidal weights, not the
 Gauss--Legendre quadrature of the band tables), to the unnormalised intensity,
-with one stellar edge per model. This keeps each fit a linear map of the data. For any bandpass with bin-averaged throughput $\bar
-S_k$, $w_j=\sum_k\bar S_k a_{kj}/\sum_k\bar S_k I_k(1)$ reproduces the direct
-fit with the same settings to $10^{-9}$, so coefficients for any spectroscopic
-bin follow by summation. The summed coefficients differ from the passband
-tables by a median of 2\ppm{} in light-curve terms for hybrid4 and hybrid5
-(90th percentile 4--6\ppm) and 10\ppm{} for hybrid2.
+with one stellar edge per model. This keeps each fit a linear map of the data.
+Accordingly, for any bandpass with bin-averaged throughput $\bar S_k$,
+$w_j=\sum_k\bar S_k a_{kj}/\sum_k\bar S_k I_k(1)$ reproduces the direct fit
+with the same settings to $10^{-9}$, and thus coefficients for any
+spectroscopic bin follow by summation. The summed coefficients differ from the
+passband tables by a median of 2\ppm{} in light-curve terms for hybrid4 and
+hybrid5 (90th percentile 4--6\ppm) and 10\ppm{} for hybrid2.
 
-Single $R=3000$ bins inside strong lines can be unphysical. At
+Single $R=3000$ bins inside strong lines can, however, be unphysical. At
 0.6--5.3\,$\mu$m the summed coefficients violate conditions I--II for 3.6\% of
 hybrid5 bins at $R=100$--1000 in M dwarfs (0.8\% in K dwarfs, none in FG
 stars), all below 1.8\,$\mu$m, where molecular bands dominate, and for
-0.25--0.33\% of hybrid4 and hybrid2 bins; 0.4\% of the M-dwarf hybrid4 bins
-lie outside its curvature simplex. Below 0.3\,$\mu$m the fractions are much
-larger: at $R=100$ up to 18\% of the hybrid4 bins violate I--II, and 20--35\%
-lie outside the curvature simplex, as expected in the Wien regime
-(Sect.~\ref{sec:laws}). The code flags such bins; they should be merged with a
-neighbour or fitted directly with the constraint. The NIRSpec G395H resolution is
-close to $R=3000$, so bins should span several resolution elements. MPS-ATLAS
-has only ODF wavelength sampling, so we provide no coefficient spectra for it.
+0.25--0.33\% of hybrid4 and hybrid2 bins. Further, 0.4\% of the M-dwarf hybrid4
+bins lie outside its curvature simplex. Below 0.3\,$\mu$m the fractions are
+much larger: at $R=100$ up to 18\% of the hybrid4 bins violate I--II, and
+20--35\% lie outside the curvature simplex, as expected in the Wien regime
+(Sect.~\ref{sec:laws}).
+
+The code flags such bins, which should be merged with a neighbour or fitted
+directly with the constraint. The NIRSpec G395H resolution is close to
+$R=3000$, so bins should span several resolution elements. MPS-ATLAS has only
+ODF wavelength sampling, so we provide no coefficient spectra for it.
 Instead the code computes MPS-ATLAS coefficients for any throughput from the
 model archive \citep[about 9.5\,GB per set;][]{kostogryz2022}, by integrating
 the corner models, interpolating their profiles, and fitting as in
@@ -1174,106 +1266,122 @@ We tabulate weight shifts $\Delta w$ for surface magnetic fields (MURaM:
 small-scale dynamo, 100, 200, and 300\,G; \citealt{kostogryz2026}; the
 MURaM radiative magnetohydrodynamics code is described by \citealt{voegler2005})
 and for 3D convection (MURaM hydrodynamic, and the Stagger grid of 3D
-radiation-hydrodynamics models, \citealt{magic2015}). Each is $\Delta w=w(I_{\rm base}C)-w(I_{\rm
-base})$, the change in the fitted weights when the MPS-ATLAS Set~2 profile
-$I_{\rm base}$ is multiplied by a centre-to-limb correction $C$, and is added
-to the tabulated weights. For the magnetic states $C$ is the ratio of the
-MURaM profile with field to that without; for MURaM 3D convection it is the
-ratio of the hydrodynamic MURaM profile to the MPS-ATLAS Set~2 profile (the
-code that synthesised the MURaM spectra) at the nearest grid point. MURaM
-ratios are held constant below $\mu=0.1$, so the inner-pole weights of the
-corrected sets are not constrained by MURaM there; extrapolating the ratio
+radiation-hydrodynamics models, \citealt{magic2015}). Each is
+$\Delta w=w(I_{\rm base}C)-w(I_{\rm base})$, the change in the fitted weights
+when the MPS-ATLAS Set~2 profile $I_{\rm base}$ is multiplied by a
+centre-to-limb correction $C$, and is added to the tabulated weights. For the
+magnetic states $C$ is the ratio of the MURaM profile with field to that
+without. For MURaM 3D convection it is the ratio of the hydrodynamic MURaM
+profile to the MPS-ATLAS Set~2 profile (the code that synthesised the MURaM
+spectra) at the nearest grid point.
+
+MURaM ratios are held constant below $\mu=0.1$, so the inner-pole weights of
+the corrected sets are not constrained by MURaM there. Extrapolating the ratio
 linearly instead changes the light curves by at most 0.7\ppm. The magnetic
 MURaM simulations exist for seven solar-metallicity stars between 3196 and
 6807\,K, each at one gravity, plus two metallicity variants near the solar
-temperature; the 3D corrections use the six from 3518\,K upwards. No
-corrections exist for WFC3 UVIS G280
-and MIRI LRS. We interpolate the
+temperature, and the 3D corrections use the six from 3518\,K upwards. No
+corrections exist for WFC3 UVIS G280 and MIRI LRS. We interpolate the
 corrections linearly in $\teff$, hold them constant beyond these limits, and
-apply them at all gravities and metallicities, which is an extrapolation. For
-Stagger, $\Delta w$ is the difference between the fits to the Stagger and the
-ATLAS9 \citep{castelli2003} profiles at the same parameters, both from the
-ExoTiC-LD bundle; adding it to MPS-ATLAS weights assumes that the 3D shift
-transfers between the two 1D grids. Added to the MPS-ATLAS Set~2
-weights, none of the corrected sets (2.1 million magnetic and 1600 3D per
-law) leaves the physical region (one hybrid5 set leaves the simplex by $2\times10^{-6}$ but
-remains physical), and no hybrid4 set leaves its curvature simplex; the
-code checks this. The empirical offsets of Sect.~\ref{sec:obs} are tabulated with their
-star-to-star scatter.
+apply them at all gravities and metallicities, which is necessarily an
+extrapolation.
+
+For Stagger, $\Delta w$ is the difference between the fits to the Stagger and
+the ATLAS9 \citep{castelli2003} profiles at the same parameters, both from the
+ExoTiC-LD bundle. Adding it to MPS-ATLAS weights thus tacitly assumes that the
+3D shift transfers between the two 1D grids. Added to the MPS-ATLAS Set~2
+weights, none of the corrected sets (2.1 million magnetic and 1600 3D per law)
+leaves the physical region (one hybrid5 set leaves the simplex by
+$2\times10^{-6}$ but remains physical), and no hybrid4 set leaves its
+curvature simplex. The code checks this. The empirical offsets of
+Sect.~\ref{sec:obs} are tabulated with their star-to-star scatter.
 
 The CDS release (0.9\,GB compressed) holds the nine hybrid and nine baseline
-coefficient tables and the three auxiliary tables. The interpolation code (Python, using numpy and scipy
-only) reads them and returns coefficients for given
-$(\teff,\log g,[{\rm M/H}])$, interpolating linearly within one grid on the
-same split of every grid box into six tetrahedra (Kuhn simplices), so the
-coefficients are continuous in the stellar parameters and remain convex
-combinations of models. The 68 missing
-PHOENIX models are filled by linear interpolation between their neighbours
-along one axis. It applies the $\Delta w$ corrections, so
-the recommended MPS-ATLAS Set~2 + 100\,G coefficients can be built from the
-CDS files alone (except in UVIS G280 and MIRI LRS). It draws priors over the
-stellar-parameter uncertainties, optionally with the grid-to-grid covariance
-(below 3500\,K, the spread at 3500\,K) and a covariance floor, and applies the
-empirical offsets as a joint Gaussian update of $h'_1$ and $h'_2$ (or $\ell$),
-refusing an offset measured in a different correction state. It also refits
-interpolated profiles, optionally ignoring $\mu<0.02$, and computes the
-transit light curve of any tabulated law for a circular planet.
-Single-file versions for the hybrid laws in the Kepler, TESS, and CHEOPS bands embed
-the grid and need only numpy; their MLX versions are differentiable in the
-stellar parameters, for gradient-based samplers. The code is
-archived at \tbd{Zenodo DOI} under \tbd{licence}. The elementary
-light-curve code for the hybrid laws, for circular and elliptical planets, is
-\texttt{limbdarkfast} \citep{kipping2026}, in C++, Python, IDL, Julia, and
-Fortran (\url{https://github.com/davidkipping/limbdarkfast}). Any transit code
-that accepts a numerical radial profile can also use the expanded form.
+coefficient tables and the three auxiliary tables. The interpolation code
+(Python, using numpy and scipy only) reads them and returns coefficients for
+given $(\teff,\log g,[{\rm M/H}])$, interpolating linearly within one grid on
+the same split of every grid box into six tetrahedra (Kuhn simplices). The
+coefficients are thus continuous in the stellar parameters and remain convex
+combinations of models. The 68 missing PHOENIX models are filled by linear
+interpolation between their neighbours along one axis. The code applies the
+$\Delta w$ corrections, so the recommended MPS-ATLAS Set~2 + 100\,G
+coefficients can be built from the CDS files alone (except in UVIS G280 and
+MIRI LRS).
+
+The code also draws priors over the stellar-parameter uncertainties,
+optionally with the grid-to-grid covariance (below 3500\,K, the spread at
+3500\,K) and a covariance floor, and applies the empirical offsets as a joint
+Gaussian update of $h'_1$ and $h'_2$ (or $\ell$), refusing an offset measured
+in a different correction state. It also refits interpolated profiles,
+optionally ignoring $\mu<0.02$, and computes the transit light curve of any
+tabulated law for a circular planet. Single-file versions for the hybrid laws
+in the Kepler, TESS, and CHEOPS bands embed the grid and need only numpy, and
+their MLX versions are differentiable in the stellar parameters, for
+gradient-based samplers. The code is archived at \tbd{Zenodo DOI} under
+\tbd{licence}.
+
+The elementary light-curve code for the hybrid laws, for circular and
+elliptical planets, is \texttt{limbdarkfast} \citep{kipping2026}, in C++,
+Python, IDL, Julia, and Fortran
+(\url{https://github.com/davidkipping/limbdarkfast}). Any transit code that
+accepts a numerical radial profile can also use the expanded form.
 
 %======================================================================
-\section{Conclusions}
+\section{Discussion}\label{sec:discussion}
 %======================================================================
-We have tabulated coefficients of the rational hybrid limb-darkening laws for
-PHOENIX and MPS-ATLAS models in 41 passbands. Their light curves are
-elementary for circular planets and, as the companion paper shows, for planets
-of any elliptical outline. Our main conclusions are as follows.
-\begin{itemize}
-\item Fitting uniformly in projected radius \citep{morello2020} reduces the
-median light-curve error of every law by factors of 1.9--15 relative to
-fitting uniformly in $\mu$, at the cost of the limb intensities.
-\item Against 1D model profiles, hybrid5, hybrid4, and the four-term law are
-equally accurate within the model uncertainties (1--3\ppm{} for $p=0.1$); the
-remaining PHOENIX advantage of hybrid5 comes from the outermost $\mu<0.02$.
-With its poles tuned for transits, hybrid4, the four-parameter law with an
-elementary light curve, is as accurate as the four-term law. The poles reduce
-the error of an even polynomial by factors of 5--30. All hybrid coefficients
-are physical by construction, and linear interpolation preserves this. The
-hybrid4 simplex is exactly the set of hybrid4 profiles that are also concave in
-$\mu^2$ with a convex slope, an assumption that the model profiles meet away
-from the extreme limb and the $r$-weighted fits meet unconstrained in all but
-0.2\% of PHOENIX rows.
-\item With free coefficients the four-term law is the least biased (at most
-2.2\ppm{} in depth, against 7 and 12\ppm{} for hybrid5 and hybrid4), and
-freeing a two-parameter law does not remove its bias. A uniform prior on the
-sampling coordinates disfavours the weak limb darkening of the infrared.
-\item These law errors are comparable to the interpolation error and an order
-of magnitude smaller than the differences between model grids, so with fixed
-coefficients the atmosphere matters more than the law, except for the
-quadratic law and hybrid2.
-\item The conventions used at the limb of spherical models and for passband
-weighting change light curves by as much as the model grids differ. With the
-geometric limb rescaling, PHOENIX is offset from JWST limb darkening as
-MPS-ATLAS is.
-\item The coefficients inherit the offsets of the model atmospheres from
+In this work, we have tabulated coefficients of the rational hybrid
+limb-darkening laws for PHOENIX and MPS-ATLAS models in 41 passbands. Their
+light curves are elementary for circular planets and, as the companion paper
+shows, for planets of any elliptical outline. We set out to ask how accurately
+these laws reproduce realistic stellar intensity profiles, and how they
+compare with the laws in common use.
+
+We have shown that 1) fitting uniformly in projected radius
+\citep{morello2020} reduces the median light-curve error of every law by
+factors of 1.9--15 relative to fitting uniformly in $\mu$, at the cost of the
+limb intensities, 2) against 1D model profiles, hybrid5, hybrid4, and the
+four-term law are equally accurate within the model uncertainties
+(1--3\ppm{} for $p=0.1$), and, 3) with free coefficients the four-term law is
+the least biased (at most 2.2\ppm{} in depth, against 7 and 12\ppm{} for
+hybrid5 and hybrid4), whereas freeing a two-parameter law does not remove its
+bias.
+
+Consider 2) in more detail. The remaining PHOENIX advantage of hybrid5 comes
+from the outermost $\mu<0.02$. With its poles tuned for transits, hybrid4, the
+four-parameter law with an elementary light curve, is as accurate as the
+four-term law, and the poles reduce the error of an even polynomial by factors
+of 5--30. All hybrid coefficients are physical by construction, and linear
+interpolation preserves this. The hybrid4 simplex is exactly the set of
+hybrid4 profiles that are also concave in $\mu^2$ with a convex slope, an
+assumption that the model profiles meet away from the extreme limb and the
+$r$-weighted fits meet unconstrained in all but 0.2\% of PHOENIX rows. A
+uniform prior on the sampling coordinates, however, disfavours the weak limb
+darkening of the infrared.
+
+Of course, these law errors must be put in context. They are comparable to
+the interpolation error and an order of magnitude smaller than the differences
+between model grids, so with fixed coefficients the atmosphere matters more
+than the law, except for the quadratic law and hybrid2. Further, the
+conventions used at the limb of spherical models and for passband weighting
+change light curves by as much as the model grids differ. With the geometric
+limb rescaling, PHOENIX is offset from JWST limb darkening just as MPS-ATLAS
+is.
+
+Ultimately, the coefficients inherit the offsets of the model atmospheres from
 observed limb darkening. Surface magnetic fields account for these offsets in
 Kepler and TESS, but not significantly for JWST, and the quiet Sun prefers a
-weaker field.
-\item No observational test yet validates any grid for M dwarfs, where the
-hybrid laws gain most over the quadratic law. We tested only circular
-planets.
-\end{itemize}
+weaker field. Two caveats remain. First, no observational test yet validates
+any grid for M dwarfs, where the hybrid laws gain most over the quadratic law.
+Second, we tested only circular planets. The former awaits limb-darkening
+measurements of M-dwarf hosts, and the latter the first confident detection of
+a non-spherical exoplanet.
 
 \begin{acknowledgements}
-$\langle$Acknowledgements$\rangle$. This work used the SVO Filter Profile
-Service, the VizieR catalogue access tool (CDS, Strasbourg), and the ExoTiC-LD
-data bundle.
+Special thanks to donors to the Cool Worlds Lab, without whom this kind of
+research would not be possible: \tbd{donor names}. This work used the SVO
+Filter Profile Service, the VizieR catalogue access tool (CDS, Strasbourg),
+and the ExoTiC-LD data bundle.
+% After review: Thank-you to the anonymous reviewer for their constructive comments.
 \end{acknowledgements}
 
 \bibliographystyle{aa}
@@ -1342,7 +1450,7 @@ data bundle.
 \begin{appendix}
 \section{Validation of the pipeline}\label{app:validation}
 \paragraph{Fitting and integration.} We refitted the published
-centre-to-limb profiles of \citet{kostogryz2022} (MPS-ATLAS; 24 $\mu$ points,
+centre-to-limb profiles of \citet{kostogryz2022} (MPS-ATLAS, 24 $\mu$ points,
 $I/I(1)$ to six decimals) with their recipe: equal weights on the native
 nodes and $I(1)=1$. This reproduces their four-term coefficients to a median
 of 0.5--$2.2\times10^{-5}$ (maximum $1.3\times10^{-4}$, set by the rounding of
@@ -1351,17 +1459,19 @@ the profiles), and their power-2 coefficients to 3--$4\times10^{-7}$
 MPS-ATLAS archive spectra matches their profiles to 1--$7\times10^{-4}$ in
 Kepler, TESS, and CHEOPS. The exception is their Set~1 profiles at
 $-1.7\le[{\rm M/H}]\le-0.75$, which differ by 0.5--$2\times10^{-2}$ from the
-archive spectra; the archive spectra are smooth in [M/H], and we use them.
+archive spectra. The archive spectra are smooth in [M/H], and thus we use them.
+
 Against ExoTiC-LD \citep{grant2024}, on four ATLAS9 and four Stagger models in
 seven modes, our fits of the same profile agree to $1.2\times10^{-5}$. The
-integrated profiles differ by up to $10^{-2}$ in $I/I(1)$, for two separate
-reasons. Most of the difference is in TESS and Spitzer, where the bundled
-response curves differ from the mission curves we use. The rest comes from
-ExoTiC-LD's 500-node Gauss--Legendre quadrature over the whole mode, which is
-not converged on high-resolution spectra: 500 and 20\,000 nodes differ by up
-to $1.7\times10^{-3}$ (Stagger, STIS G430L). Our exact bin integrals agree
-with the exact integral of the linear interpolants to $4\times10^{-6}$. Our
-light-curve quadrature agrees with the closed-form light curves of
+integrated profiles, however, differ by up to $10^{-2}$ in $I/I(1)$, for two
+separate reasons. First, most of the difference is in TESS and Spitzer, where
+the bundled response curves differ from the mission curves we use. Second, the
+rest comes from ExoTiC-LD's 500-node Gauss--Legendre quadrature over the whole
+mode, which is not converged on high-resolution spectra: 500 and 20\,000 nodes
+differ by up to $1.7\times10^{-3}$ (Stagger, STIS G430L). Our exact bin
+integrals agree with the exact integral of the linear interpolants to
+$4\times10^{-6}$. Finally, our light-curve quadrature agrees with the
+closed-form light curves of
 \citet{kipping2026} to $2\times10^{-8}\ppm$, for the tabulated hybrid2, hybrid4,
 and hybrid5 coefficients of the 15 cases of Table~\ref{tab:lc}, with
 $p=0.03$--0.2 and $b=0$--1 (81\,000 points).
@@ -1374,25 +1484,28 @@ $\mu_{\rm cri}$ (M1) agree with theirs to $\sim10^{-3}$, and their M2 edge
 lies inward of M1, as ours does. The power-2 coefficients differ by a median
 of 0.014--0.016 (maximum 0.04). Because the two model grids differ, this
 comparison is not like-for-like and cannot separate pipeline from model
-differences. \citet{claret2025} tabulate four-term and power-2 coefficients for
-JWST passbands from new high-resolution PHOENIX models, which are also not
-public, so again the comparison is not like-for-like. For the 241
-solar-metallicity models and nine passbands we share, their $\mu_{\rm cri}$
-agree with our M1 edges to a median of 0.0012 (90th percentile 0.0054). At the
-coefficient level the agreement is poor. Applying their stated recipe (uniform
+differences.
+
+\citet{claret2025} tabulate four-term and power-2 coefficients for JWST
+passbands from new high-resolution PHOENIX models, which are also not public,
+so again the comparison is not like-for-like. For the 241 solar-metallicity
+models and nine passbands we share, their $\mu_{\rm cri}$ agree with our M1
+edges to a median of 0.0012 (90th percentile 0.0054). At the coefficient
+level, however, the agreement is poor. Applying their stated recipe (uniform
 in $\mu$, unconstrained) to our models gives power-2 coefficients that differ
 from theirs by a median of 0.17 in $c$ and 0.09 in $\alpha$, and four-term
 coefficients that differ by 1--3, reflecting the strong degeneracy of the
 four-term basis. Their coefficients lie closer to our fits uniform in $r$ than
 to our fits uniform in $\mu$, which suggests a limb treatment we could not
-reproduce from their description. In light-curve terms, their coefficients
-reproduce the light curves of our model profiles to a median of 26\ppm{}
-(four-term) and 24\ppm{} (power-2), with 90th percentiles of 55\ppm. By
-passband the medians range from 12--16\ppm{} in G395H and G395M to
-32--41\ppm{} in F322W2 and G235, and the largest differences, up to 370\ppm,
-are all in NIRISS SOSS order 2 at 2400--2600\,K. We cannot say how much of
-this comes from the models and how much from the recipes; a comparison on the
-same intensities would settle it.
+reproduce from their description.
+
+In light-curve terms, their coefficients reproduce the light curves of our
+model profiles to a median of 26\ppm{} (four-term) and 24\ppm{} (power-2),
+with 90th percentiles of 55\ppm. By passband the medians range from
+12--16\ppm{} in G395H and G395M to 32--41\ppm{} in F322W2 and G235, and the
+largest differences, up to 370\ppm, are all in NIRISS SOSS order 2 at
+2400--2600\,K. We cannot say how much of this comes from the models and how
+much from the recipes. A comparison on the same intensities would settle it.
 
 \paragraph{JWST limb intensities.} With the recipe of \citet{sing2026}, our
 MPS-ATLAS Set~1 offsets $\Delta\ell$ agree with their per-star values to
@@ -1425,7 +1538,10 @@ $\mu_{\rm min}$, at $\mu_{\rm min}=0.2$.}
 \end{table}
 
 \section{Construction of the hybrid laws}\label{app:laws}
-\paragraph{The pole ladder.} Let $x=\mu^2$. For $0<\alpha<1$ and $x\ge0$,
+\paragraph{The pole ladder.} Where should the poles go? Rather than tune
+them freely, one can derive them. Let $x=\mu^2$ and consider a target
+profile $x^\alpha$, the analogue of the half-integer powers of the four-term
+law. For $0<\alpha<1$ and $x\ge0$,
 \begin{equation}\label{eq:rep}
 x^\alpha=\frac{\sin\pi\alpha}{\pi(1+\alpha)}\int_0^\infty t^{\alpha-1}
 \left[1-\frac{t^2}{(x+t)^2}\right]{\rm d}t,
@@ -1433,54 +1549,61 @@ x^\alpha=\frac{\sin\pi\alpha}{\pi(1+\alpha)}\int_0^\infty t^{\alpha-1}
 as follows from the substitution $t=xu$ and
 $\int_0^\infty u^{\sigma-1}(1+u)^{-2}{\rm d}u=\Gamma(\sigma)\Gamma(2-\sigma)$.
 As a function of $x$ the integrand is a constant minus a double pole at
-$x=-t$, so a law made of a constant and $K$ terms $(x+\varepsilon_k)^{-2}$ is a
-quadrature rule for Eq.~(\ref{eq:rep}) with nodes $t=\varepsilon_k$, and placing
-the poles means choosing the nodes. For $t\gg x$ the bracket is a power series
-in $x/t$, so the polynomial part of the law absorbs the range $t\gtrsim1$ and
-poles are needed only for $t\lesssim1$. With $t=e^u$ and $x=e^v$ the integrand
-becomes $x^\alpha g(u-v)\,{\rm d}u$, with the kernel
-$g(s)=e^{\alpha s}(1+2e^s)/(1+e^s)^2$, whose Fourier transform is
-$J(\alpha-{\rm i}\omega)$, with $J(z)=\pi(1+z)/\sin\pi z$, by
-Eq.~(\ref{eq:rep}) continued to complex $\alpha$. A geometric ladder of
-step $h$ in $u$ is the trapezoid rule in $u$. By Poisson summation its
+$x=-t$. A law made of a constant and $K$ terms $(x+\varepsilon_k)^{-2}$ is
+thus a quadrature rule for Eq.~(\ref{eq:rep}) with nodes $t=\varepsilon_k$, and
+placing the poles means choosing the nodes. For $t\gg x$ the bracket is a
+power series in $x/t$, so the polynomial part of the law absorbs the range
+$t\gtrsim1$, and poles are needed only for $t\lesssim1$.
+
+With $t=e^u$ and $x=e^v$ the integrand becomes $x^\alpha g(u-v)\,{\rm d}u$,
+with the kernel $g(s)=e^{\alpha s}(1+2e^s)/(1+e^s)^2$, whose Fourier transform
+is $J(\alpha-{\rm i}\omega)$, with $J(z)=\pi(1+z)/\sin\pi z$, by
+Eq.~(\ref{eq:rep}) continued to complex $\alpha$. A geometric ladder of step
+$h$ in $u$ is then simply the trapezoid rule in $u$. By Poisson summation its
 relative error is a ripple, periodic in $\ln x$, of amplitude
 \begin{equation}
 \rho(h)\simeq\frac{2\,|J(\alpha-2\pi{\rm i}/h)|}{J(\alpha)}
 \approx\frac{8\pi}{h}\,\frac{\sin\pi\alpha}{1+\alpha}\,e^{-2\pi^2/h},
 \end{equation}
 where the first form matches the ripple of a long ladder to three significant
-figures. The error is relative, so the absolute error near $x\approx e^u$ is
-$\rho\,e^{\alpha u}$, and the nodes can be sparser towards the limb
-($u\to-\infty$), where $x^\alpha$ is small. Requiring the same absolute error
-$e^{-\Phi}$ at every $u\le0$, and keeping only the exponential factor of
-$\rho$, gives the local step $2\pi^2/h(u)=\Phi+\alpha u$, that is a node
-density $n(u)=(\Phi+\alpha u)/(2\pi^2)$. It vanishes at $u=-\Phi/\alpha$,
-where $x^\alpha$ itself falls below the error, and the polynomial takes over
-at $u=0$. The number of poles is then $K=\int_{-\Phi/\alpha}^0n\,{\rm
-d}u=\Phi^2/(4\pi^2\alpha)$, so $\Phi=2\pi\sqrt{\alpha K}$. Placing one
-node at the middle of each unit of the cumulative count,
-$(\Phi+\alpha u_k)^2/(4\pi^2\alpha)=k+\tfrac12$, gives
+figures.
+
+The error is relative, so the absolute error near $x\approx e^u$ is
+$\rho\,e^{\alpha u}$. Accordingly, the nodes can be sparser towards the limb
+($u\to-\infty$), where $x^\alpha$ is small. To make progress, we require the
+same absolute error $e^{-\Phi}$ at every $u\le0$ and keep only the exponential
+factor of $\rho$. This gives the local step $2\pi^2/h(u)=\Phi+\alpha u$, that
+is a node density $n(u)=(\Phi+\alpha u)/(2\pi^2)$. It vanishes at
+$u=-\Phi/\alpha$, where $x^\alpha$ itself falls below the error, and the
+polynomial takes over at $u=0$.
+
+Equipped with $n(u)$, the number of poles is
+$K=\int_{-\Phi/\alpha}^0n\,{\rm d}u=\Phi^2/(4\pi^2\alpha)$, and thus
+$\Phi=2\pi\sqrt{\alpha K}$. Placing one node at the middle of each unit of
+the cumulative count, $(\Phi+\alpha u_k)^2/(4\pi^2\alpha)=k+\tfrac12$, one
+finds
 \begin{equation}\label{eq:ladder}
 \varepsilon_k=\exp\left[\frac{2\pi}{\sqrt\alpha}\left(\sqrt{k+\tfrac12}
 -\sqrt K\right)\right],\qquad k=0,\dots,K-1,
 \end{equation}
 the ladder of Sect.~\ref{sec:laws} with $\gamma=\alpha$. Its predicted
 error, $(4\Phi/\pi)[\sin\pi\alpha/(1+\alpha)]\,e^{-\Phi}$, decays as
-$e^{-2\pi\sqrt{\alpha K}}$, the rate of the best rational approximation of
-$x^\alpha$ on $[0,1]$ of degree $K$ \citep{stahl2003}. Clustering the poles
-geometrically towards the singularity is also the construction of
-\citet{newman1964} for $|x|$.
+$e^{-2\pi\sqrt{\alpha K}}$, which is reassuringly the rate of the best
+rational approximation of $x^\alpha$ on $[0,1]$ of degree $K$
+\citep{stahl2003}. Clustering the poles geometrically towards the singularity
+is also the construction of \citet{newman1964} for $|x|$.
 
-Equation~(\ref{eq:ladder}) minimises the maximum error in intensity. A light
-curve integrates the intensity error over the planet's footprint, so an error
-confined to $x<t_0$ costs $\int_0^{t_0}x^\alpha{\rm d}x\propto t_0^{\alpha+1}$
-rather than $t_0^\alpha$, or $t_0^{\alpha+1/2}$ in an area-weighted
-least-squares norm. For light curves the ladder therefore behaves as if
+Of course, Eq.~(\ref{eq:ladder}) minimises the maximum error in intensity,
+whereas a light curve integrates the intensity error over the planet's
+footprint. An error confined to $x<t_0$ thus costs
+$\int_0^{t_0}x^\alpha{\rm d}x\propto t_0^{\alpha+1}$ rather than
+$t_0^\alpha$, or $t_0^{\alpha+1/2}$ in an area-weighted least-squares norm.
+For light curves the ladder therefore behaves as if
 $\gamma\approx\alpha+\tfrac12$ to $\alpha+1$, which for the $\mu^{1/2}$,
 $\mu$, and $\mu^{3/2}$ terms of the four-term law ($\alpha=\tfrac14$,
-$\tfrac12$, $\tfrac34$) spans $\gamma\approx0.75$--1.75. This step is
-heuristic. We take $\gamma=1$ for hybrid5 and tune $\gamma$ within this range
-for hybrid4.
+$\tfrac12$, $\tfrac34$) spans $\gamma\approx0.75$--1.75. We stress that this
+step is heuristic. We take $\gamma=1$ for hybrid5 and tune $\gamma$ within
+this range for hybrid4.
 
 \paragraph{The hybrid4 ladder.} Scaling $\ln\varepsilon_k$ of the
 $\gamma=1$ ladder by a common factor $\kappa$, equivalent to
@@ -1492,11 +1615,13 @@ further. The two grids prefer different scales: PHOENIX alone has its optimum
 at $\kappa\approx0.87$ (1.6\ppm) and MPS-ATLAS alone at $\kappa\approx0.77$
 (1.1\ppm). Poles tuned on PHOENIX alone give 3.4\ppm{} on MPS-ATLAS, three
 times that grid's optimum, so the accuracy of hybrid4 depends more on the grid
-than that of hybrid5. Tuned on one grid and tested on the other, the choice
-still reduces the error on the held-out grid by a factor of 1.5--2 relative to
-$\gamma=1$, and 40 random halves of the method study select the same poles,
-at a median cost of 0.0\ppm{} (90th percentile 0.5\ppm) on the other half.
-On 200 further models (8100 model--passband combinations, outside the method
+than that of hybrid5.
+
+Is this tuning merely over-fitting? Tuned on one grid and tested on the other,
+the choice still reduces the error on the held-out grid by a factor of 1.5--2
+relative to $\gamma=1$, and 40 random halves of the method study select the
+same poles, at a median cost of 0.0\ppm{} (90th percentile 0.5\ppm) on the
+other half. On 200 further models (8100 model--passband combinations, outside the method
 study) the median error is 1.8\ppm{} for $\kappa=0.8$, against 5.8\ppm{} for
 $\gamma=1$ and 2.0\ppm{} for the four-term law. We adopt $\kappa=0.8$, i.e.
 $\gamma=25/16$. For hybrid5 the same scan is flat ($\kappa=0.7$--1.0 changes
@@ -1511,16 +1636,16 @@ the exact quadrature on the method study and the metric of
 Table~\ref{tab:weighting}, the 90th percentile of the light-curve error on
 PHOENIX is 93\ppm{} at $\varepsilon=0.36$, against 102\ppm{} at 0.32 and
 99\ppm{} at 0.40, so 0.36 is still the optimum for PHOENIX and for both grids
-together; MPS-ATLAS alone would prefer 0.40.
+together. MPS-ATLAS alone would prefer 0.40.
 
 \paragraph{The hybrid4 region.} Let $T=(1-\mu^4,(1-\mu^2)^2,\Pi_{\varepsilon_0},
-\Pi_{\varepsilon_1})$ be the monomial-pole shapes of hybrid4 and $x=\mu^2$. The
-third derivative ${\rm d}^3I/{\rm d}x^3$ involves only the two pole terms, and
-their ratio is monotonic in $x$, so condition IV holds on $[0,1]$ if it holds
-at both ends. The second derivative then increases, so condition III holds if
-it holds at $x=1$; the slope then decreases, so condition II holds if it holds
-at $x=1$; and with $I(0)\ge0$ condition I follows. Conditions I--IV thus reduce
-to five linear inequalities: $I(0)\ge0$, $I'''(0)\ge0$, $I'''(1)\ge0$,
+\Pi_{\varepsilon_1})$ be the monomial-pole shapes of hybrid4 and $x=\mu^2$.
+Consider first the third derivative ${\rm d}^3I/{\rm d}x^3$. It involves only
+the two pole terms, and their ratio is monotonic in $x$, so condition IV holds
+on $[0,1]$ if it holds at both ends. The second derivative then increases, so
+condition III holds if it holds at $x=1$. The slope then decreases, so
+condition II holds if it holds at $x=1$, and with $I(0)\ge0$ condition I
+follows. Conditions I--IV thus reduce to five linear inequalities: $I(0)\ge0$, $I'''(0)\ge0$, $I'''(1)\ge0$,
 $I''(1)\le0$, and $I'(1)\ge0$, with primes denoting derivatives in $x$. They
 bound a 4-simplex whose vertices are the uniform disc and four profiles with
 $I(0)=0$: $I=\mu^2$, $I=1-(1-\mu^2)^2$, $I=1-S_3$ with
@@ -1539,10 +1664,11 @@ Weights $w$ on $S$ are weights $wB$ on $T$, the basis of earlier versions of
 hybrid4 and of codes that take monomial-pole weights. With these six-decimal
 constants $S_3$ and $S_4$ have slopes of order $10^{-6}$ of the wrong sign near
 the disc centre, so implementations should use the full-precision values of
-the CDS ReadMe (Note~15) or solve the vertex conditions above. We checked the
-equivalence numerically on the vertices, 25 edge midpoints, $10^5$ uniform
-draws from the simplex, $10^5$ draws on each of its faces, and the images of
-$5\times10^4$ points of the $q$ cube: all satisfy I--IV. By Monte Carlo the
+the CDS ReadMe (Note~15) or solve the vertex conditions above. As a sanity
+check, we tested the equivalence numerically on the vertices, 25 edge
+midpoints, $10^5$ uniform draws from the simplex, $10^5$ draws on each of its
+faces, and the images of $5\times10^4$ points of the $q$ cube. As expected, all
+satisfy I--IV. By Monte Carlo the
 simplex fills 9.0\% of the volume of the region of conditions I--II (the
 simplex on $T$ fills 13.1\%).
 
@@ -1557,9 +1683,10 @@ I--IV, and every such hybrid4 profile has exactly one $q$ (up to the
 degenerate faces of the cube).
 
 \section{Additional figure and table}\label{app:weights}
-Figure~\ref{fig:coef} shows the hybrid5 weights. They vary smoothly with $\teff$ except the innermost-pole
-weight $w_3$ of PHOENIX, which jumps by up to 0.05 between neighbouring
-models in some passbands while their light curves change smoothly. The minimum
+Figure~\ref{fig:coef} shows the hybrid5 weights. They vary smoothly with
+$\teff$ except the innermost-pole weight $w_3$ of PHOENIX, which jumps by up
+to 0.05 between neighbouring models in some passbands whilst their light
+curves change smoothly. The minimum
 of $w_1$ and $w_2$ near 3500\,K and their maximum near 4400\,K coincide with
 the onset of molecular opacity in the models. The differences in $w_3$--$w_5$ between PHOENIX and
 MPS-ATLAS reflect the different limbs of spherical and plane-parallel models.
